@@ -121,45 +121,31 @@ Internalizing externalities through taxes, mergers, and bargaining
 
 ---
 
-## Three Ways to Internalize a Production Externality {.compact}
-
-Consider an upstream Steel Mill $S$ choosing steel $s$ and pollution $x$ ($\Pi^S = p_s s - c^S(s, x)$ with $c_x^S < 0$) and a downstream Fishery $F$ ($\Pi^F = p_f f - c^F(f, x)$ with $c_x^F > 0$):
-
-::: {.incremental}
-1. **Unregulated market:** $S$ sets $-c_x^S(s^0, x^0) = 0$ (pollutes until private marginal abatement cost hits zero), ignoring $c_x^F > 0$.
-2. **Vertical integration (merged firm):** maximizing $\Pi^S + \Pi^F$ sets
-   $$-c_x^S(s^e, x^e) = c_x^F(f^e, x^e) \quad \Longleftrightarrow \quad \text{Marginal Abatement Cost} = MEC.$$
-3. **Pigouvian tax $t^*$:** tax $S$ at $t^* = c_x^F(f^e, x^e)$ per unit of $x$. Then $S$ maximizes $p_s s - c^S(s, x) - t^* x$, restoring $-c_x^S = t^* = c_x^F$.
-4. **Tradable permits (cap-and-trade):** cap total pollution at $\bar{x} = x^e$; market permit price clears at $q^* = t^*$.
-:::
-
-::: {.fragment}
-> **Hayek / information problem:** How does the regulator know $c_x^F(f^e, x^e)$? **Ronald Coase (1960)** asked whether the two parties can solve it themselves without a regulator knowing their costs.
-:::
-
----
-
 ## Coase (1960): The Rancher and the Wheat Farmer {.compact}
 
 A rancher chooses herd size $x$ next to an unfenced wheat farm. Cattle stray and trample wheat *(same parameterization as [Coase notebook](https://jhconning.github.io/DevII24/notebooks/Coase.html); parallel to PS3 Q5)*:
 
 $$\Pi_R(x) = 4x - \tfrac{1}{2}x^2, \qquad \Pi_W(x) = 8 - \tfrac{1}{2}x^2.$$
 
-:::: {.columns}
-::: {.column width="42%"}
 ::: {.incremental}
-- **Private optimum ($x^0$):** $\Pi_R'(x) = 4 - x = 0 \implies x^0 = 4$.
-  - $\Pi_R(4) = 8$, $\Pi_W(4) = 0$, **Joint $= 8$**.
-- **Joint optimum ($x^e$):** $\Pi_R'(x) = -\Pi_W'(x) \implies 4 - x = x \implies x^e = 2$.
-  - $\Pi_R(2) = 6$, $\Pi_W(2) = 6$, **Joint $= 12$**.
-- **Deadweight loss:** $12 - 8 = 4$ (triangle area $\frac{1}{2}(4-2)(4) = 4$; Pigouvian tax $t^* = 2$).
-:::
+- **Private optimum ($x^0$):** ignoring the farmer, the rancher sets $\Pi_R'(x) = 4 - x = 0 \implies x^0 = 4$.
+  - $\Pi_R(4) = 8$, $\Pi_W(4) = 0$, **Joint profit $= 8$**.
+- **Joint (efficient) optimum ($x^e$):** maximizing $\Pi_R(x) + \Pi_W(x)$ sets marginal profit equal to marginal external cost ($MEC = -\Pi_W'(x)$):
+  $$\Pi_R'(x^e) = -\Pi_W'(x^e) \implies 4 - x^e = x^e \implies x^e = 2.$$
+  - $\Pi_R(2) = 6$, $\Pi_W(2) = 6$, **Joint profit $= 12$**.
+- **Deadweight loss:** $12 - 8 = 4$ (triangle area $\frac{1}{2}(4 - 2)(4) = 4$; Pigouvian tax $t^* = MEC(2) = 2$).
 :::
 
-::: {.column width="58%"}
-![](figs/fig_coase_rancher_farmer.png){fig-align="center" width="100%"}
+---
+
+## Rancher & Wheat Farmer: Total vs. Marginal View {.compact}
+
+![](figs/fig_coase_rancher_farmer.png){fig-align="center" width="98%"}
+
+::: {.fragment}
+- **Left:** Joint profit peaks at $x^e = 2$ ($\$12$ vs. $\$8$ at either $x = 0$ or $x^0 = 4$ — **$\$4$ in gains from trade**).
+- **Right:** Same optimum in marginal terms ($\Pi_R'(x) = -\Pi_W'(x)$ at $t^* = 2$), with the shaded **DWL triangle $= 4$** *(mirrors PS3 Q5.1)*.
 :::
-::::
 
 ---
 
@@ -534,6 +520,24 @@ If property rights are clearly defined and **transaction costs are zero**, priva
   </script>
 </div>
 ```
+
+---
+
+## Generalizing: Three Ways to Internalize an Externality {.compact}
+
+Now write the same logic for a general two-firm production externality: upstream Steel Mill $S$ chooses steel $s$ and pollution $x$ ($\Pi^S = p_s s - c^S(s, x)$ with $c_x^S < 0$) and downstream Fishery $F$ ($\Pi^F = p_f f - c^F(f, x)$ with $c_x^F > 0$):
+
+::: {.incremental}
+1. **Unregulated market:** $S$ sets $-c_x^S(s^0, x^0) = 0$ (pollutes until private marginal abatement cost hits zero), ignoring $c_x^F > 0$.
+2. **Vertical integration (merged firm):** maximizing $\Pi^S + \Pi^F$ sets
+   $$-c_x^S(s^e, x^e) = c_x^F(f^e, x^e) \quad \Longleftrightarrow \quad \text{Marginal Abatement Cost} = MEC.$$
+3. **Pigouvian tax $t^*$:** tax $S$ at $t^* = c_x^F(f^e, x^e)$ per unit of $x$. Then $S$ maximizes $p_s s - c^S(s, x) - t^* x$, restoring $-c_x^S = t^* = c_x^F$.
+4. **Tradable permits (cap-and-trade):** cap total pollution at $\bar{x} = x^e$; market permit price clears at $q^* = t^*$.
+:::
+
+::: {.fragment}
+> **Hayek / information problem:** Pigouvian taxes and caps require a regulator to know $c_x^F(f^e, x^e)$; Coasean bargaining uses the parties' own knowledge—*when* transaction costs and credit limits don't block the deal.
+:::
 
 ---
 
