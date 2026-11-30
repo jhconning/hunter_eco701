@@ -1,0 +1,1066 @@
+---
+title: "Microeconomic Theory"
+subtitle: "Topic 7: Externalities, Public Goods, and the Commons<br>Coasean Bargaining and N-Player Games"
+author: "Jonathan Conning"
+description: "ECO 701 Topic 7: Externalities, Pigouvian Taxes, Coasean Bargaining, Public Goods, Commons, and N-Player Games"
+deploy: true
+institute: "Hunter College, Dept. of Economics"
+format:
+  revealjs:
+    theme: [default, ../_shared/eco701-revealjs.scss]
+    slide-number: true
+    footer: ""
+    html-math-method: katex
+    chalkboard: true
+    width: 1280
+    height: 720
+---
+
+## Market Failures: when prices miss the social cost/benefit
+
+The **First Welfare Theorem** showed that competitive equilibrium is Pareto efficient (under right conditions). Today we ask: **what happens when conditions violated and market prices fail to deliver efficient outcomes**
+
+- **Four linked settings, one analytical lens:**
+  1. **Externalities & Pigou:** when private marginal cost ($PMC$) diverges from social marginal cost ($SMC$), or $PMB \neq SMB$.
+  2. **Coasean bargaining & property rights:** when assigning missing property rights and private bargains fix externalities—and when transaction costs or credit constraints block them.
+  3. **Public goods:** vertical demand summation, Samuelson condition, and $N$-player free-riding.
+  4. **The commons (static & dynamic):** $N$-player rent dissipation, over-harvesting over time, Ostrom governance, and AI model collapse.
+
+> Relevant Readings: Nicholson & Snyder Ch. 19; Bowles & Halliday Ch. 4 & Ch. 14; optional Week 13 reading: Shumailov et al. (2024, *Nature*). Directly supports **PS3 Q5 & Q6**.
+
+---
+
+## Market Failures (private incentive misalignment) {.compact}
+
+Recall the First Welfare Theorem requires **private benefit/cost = social benefit/cost**:
+
+$$MRS = \underbrace{\frac{u_x}{u_y} = \frac{p_x}{p_y} = \frac{c_x^P}{c_y^P}}_{\text{Perfect competition}} = \underbrace{\frac{c_x^S}{c_y^S}}_{\text{Complete contracts}} = MSRT.$$
+
+**Reasons for market failure:**
+
+::: {.incremental}
+- **1. Market power & increasing returns (Topic 6):** breaks the left bracket ($p \neq PMC$, e.g., our ICC price-setter).
+- **2. Externalities, public goods, commons & coordination failures (Topic 7 — today):** missing markets break the right bracket ($PMC \neq SMC$ or $PMB \neq SMB$). Closes **Week 1's Fishermen's Dilemma** loop at full analytical depth ($N$ players, dynamics, wealth & credit constraints).
+- **3. Asymmetric information (Topic 8 — next week):** hidden action and hidden types keep *bilateral* contracts incomplete.
+:::
+
+::: {.fragment}
+> **Today's unifying question:** When $PMC \neq SMC$ (or $PMB \neq SMB$), how well do *taxes*, *tradable rights*, *social norms*, or *coordination* restore efficiency?
+:::
+
+---
+
+## A Taxonomy of Goods: Rivalry and Excludability {.compact}
+
+Two physical/institutional properties separate market goods from market-failure settings:
+
+| | **Excludable** *(can charge a price)* | **Non-excludable** *(cannot bar access)* |
+|---|---|---|
+| **Rival** *(my use reduces yours)* | **Private goods**<br>Grain, clothing, private farmland | **Common-pool resources (Commons)**<br>Shared lake (PS1 Q1), village forest (PS3 Q6), open-web AI training corpus |
+| **Non-rival** *(one unit serves all)* | **Club goods**<br>Cable TV, toll bridge, patent-protected software | **Pure public goods**<br>Clean air, national defense, basic research, lighthouse |
+
+::: {.fragment}
+- **Non-excludability** creates **free-riding** (public goods) or **over-extraction** (commons).
+- **Excludability is institutional, not purely physical:** fences, digital paywalls, fishing quotas, and property law shift goods across columns.
+:::
+
+---
+
+## Negative Externalities: Private vs. Social Marginal Cost {.compact}
+
+:::: {.columns}
+::: {.column width="48%"}
+Suppose production of good $Q$ imposes an unpriced **marginal external cost** $MEC(Q) > 0$ on third parties (e.g., pollution, congestion):
+
+$$SMC(Q) = PMC(Q) + MEC(Q).$$
+
+::: {.incremental}
+- **Competitive equilibrium $E$:** firms equate $P = PMC(Q^0)$, ignoring $MEC$. Output is **too high** ($Q^0 > Q^e$).
+- **Social optimum $E^*$:** requires $SMB(Q^e) = SMC(Q^e)$ (here $SMB = PMB$).
+- **Deadweight loss (DWL):** for every unit between $Q^e$ and $Q^0$, social marginal cost exceeds social marginal benefit.
+:::
+:::
+
+::: {.column width="52%"}
+![](figs/fig_externality_pigou.png){fig-align="center" width="100%"}
+:::
+::::
+
+::: {.fragment}
+> **Not an externality (*pecuniary*):** a rival entering and lowering your price works *through* prices—no missing market, no market failure.
+:::
+
+---
+
+## Positive Externalities: Private vs. Social Marginal Benefit {.compact}
+
+:::: {.columns}
+::: {.column width="48%"}
+Suppose consumption or production of good $Q$ creates an unpriced **marginal external benefit** $MEB(Q) > 0$ for third parties (e.g., vaccines, basic R&D, pollination, open-source code):
+
+$$SMB(Q) = PMB(Q) + MEB(Q).$$
+
+::: {.incremental}
+- **Competitive equilibrium $E$:** buyers equate $PMB(Q^0) = P = PMC$, ignoring $MEB$. Output is **too low** ($Q^0 < Q^e$).
+- **Social optimum $E^*$:** requires $SMB(Q^e) = SMC(Q^e)$ (here $SMC = PMC$).
+- **Deadweight loss (DWL):** unrealized gains on units between $Q^0$ and $Q^e$ where $SMB > SMC$.
+- **Pigouvian subsidy $s^* = MEB(Q^e)$:** lowers buyers' net price to $P^e - s^*$, expanding output to $Q^e$.
+:::
+:::
+
+::: {.column width="52%"}
+![](figs/fig_positive_externality.png){fig-align="center" width="100%"}
+:::
+::::
+
+---
+
+## Part I:<br> Pigou, Coase,<br>and Property Rights {.divider}
+
+Internalizing externalities through taxes, mergers, and bargaining
+
+---
+
+## Three Ways to Internalize a Production Externality {.compact}
+
+Consider an upstream Steel Mill $S$ choosing steel $s$ and pollution $x$ ($\Pi^S = p_s s - c^S(s, x)$ with $c_x^S < 0$) and a downstream Fishery $F$ ($\Pi^F = p_f f - c^F(f, x)$ with $c_x^F > 0$):
+
+::: {.incremental}
+1. **Unregulated market:** $S$ sets $-c_x^S(s^0, x^0) = 0$ (pollutes until private marginal abatement cost hits zero), ignoring $c_x^F > 0$.
+2. **Vertical integration (merged firm):** maximizing $\Pi^S + \Pi^F$ sets
+   $$-c_x^S(s^e, x^e) = c_x^F(f^e, x^e) \quad \Longleftrightarrow \quad \text{Marginal Abatement Cost} = MEC.$$
+3. **Pigouvian tax $t^*$:** tax $S$ at $t^* = c_x^F(f^e, x^e)$ per unit of $x$. Then $S$ maximizes $p_s s - c^S(s, x) - t^* x$, restoring $-c_x^S = t^* = c_x^F$.
+4. **Tradable permits (cap-and-trade):** cap total pollution at $\bar{x} = x^e$; market permit price clears at $q^* = t^*$.
+:::
+
+::: {.fragment}
+> **Hayek / information problem:** How does the regulator know $c_x^F(f^e, x^e)$? **Ronald Coase (1960)** asked whether the two parties can solve it themselves without a regulator knowing their costs.
+:::
+
+---
+
+## Coase (1960): The Rancher and the Wheat Farmer {.compact}
+
+A rancher chooses herd size $x$ next to an unfenced wheat farm. Cattle stray and trample wheat *(same parameterization as [Coase notebook](https://jhconning.github.io/DevII24/notebooks/Coase.html); parallel to PS3 Q5)*:
+
+$$\Pi_R(x) = 4x - \tfrac{1}{2}x^2, \qquad \Pi_W(x) = 8 - \tfrac{1}{2}x^2.$$
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.incremental}
+- **Private optimum ($x^0$):** $\Pi_R'(x) = 4 - x = 0 \implies x^0 = 4$.
+  - $\Pi_R(4) = 8$, $\Pi_W(4) = 0$, **Joint $= 8$**.
+- **Joint optimum ($x^e$):** $\Pi_R'(x) = -\Pi_W'(x) \implies 4 - x = x \implies x^e = 2$.
+  - $\Pi_R(2) = 6$, $\Pi_W(2) = 6$, **Joint $= 12$**.
+- **Deadweight loss:** $12 - 8 = 4$ (triangle area $\frac{1}{2}(4-2)(4) = 4$; Pigouvian tax $t^* = 2$).
+:::
+:::
+
+::: {.column width="58%"}
+![](figs/fig_coase_rancher_farmer.png){fig-align="center" width="100%"}
+:::
+::::
+
+---
+
+## Coasean Bargaining under Two Legal Rulings {.compact}
+
+**Who is causing harm?** Coase stressed the **reciprocal nature** of the problem: cattle harm wheat, but banning cattle harms the rancher. Compare two court rulings when bargaining is costless *(mirrors PS3 Q5.2)*:
+
+| Legal Ruling | No-deal herd & profits $(R, W)$ | Gains from moving to $x^e = 2$ | Receiver's min accept | Payer's max offer | Equal-split payment | Final profits $(R, W)$ |
+|---|---|---|---|---|---|---|
+| **Ruling A:** Farmer may ban cattle | $x = 0$: $(0,\; 8)$ | $12 - 8 = 4$ | $W$ needs $\ge 2$ | $R$ pays $\le 6$ | $R \to W$: $\$4$ | **$(2,\; 10)$** |
+| **Ruling B:** Rancher may graze freely | $x = 4$: $(8,\; 0)$ | $12 - 8 = 4$ | $R$ needs $\ge 2$ | $W$ pays $\le 6$ | $W \to R$: $\$4$ | **$(10,\; 2)$** |
+
+::: {.fragment}
+::: {.callout-note}
+## The Coase Theorem
+If property rights are clearly defined and **transaction costs are zero**, private bargaining reaches the **efficient allocation** ($x^e = 2$) regardless of who holds the right. However, **property rights are valuable**: the ruling flips who gets the surplus—just as endowment transfers moved along the contract curve in Topic 6 (PS3 Q3.2).
+:::
+:::
+
+---
+
+## Coase Theorem: True, False, or Tautology? {.compact}
+
+::: {.incremental}
+- **Why critics call it a tautology:** *"If there are no costs to fixing things, then things will be fixed."*
+  - Like the First Welfare Theorem, Coase generalizes exchange from ordinary goods to **tradable legal entitlements** (Cooter 1990)—a *frictionless plane in physics*, not a description of the real world.
+- **Coase's actual point (1937 & 1960):** In the real world, **transaction costs are positive**—so the initial assignment of rights **does affect efficiency**:
+  - **Bargaining / legal fees $T$:** if $T > \text{gains from trade}$, no deal occurs; courts should assign rights to minimize unexploited losses (PS3 Q5.3).
+  - **Wealth effects & credit constraints (BH 14.14):** invariance of $x^e$ required *quasi-linear* utility (Topic 1's linear UPF). When rights are a large share of wealth (clean air, land, health), $WTP \neq WTA$ (Topic 4), or credit limits block upfront side-payments—so *who holds the right changes $x^e$ even when $T = 0$*.
+  - **Why firms exist (Coase 1937):** merging rancher and farmer into one firm replaces costly market bargaining with internal authority.
+- **Beyond courts:** **Ellickson (*Order Without Law*)** showed Shasta County ranchers resolved stray-cattle disputes via local norms, ignoring legal liability rules. **Acemoglu (2003):** why there is no *Political Coase Theorem*—rulers cannot credibly commit to future side-payments.
+:::
+
+---
+
+## Interactive: Coasean Bargaining & Transaction Costs {.compact}
+
+```{=html}
+<div id="cs-root">
+  <style>
+    #cs-root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: #1c2430;
+      background: #fdfdfb;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+    }
+    #cs-root * { box-sizing: border-box; }
+    #cs-left { flex: 0 0 36%; min-width: 310px; display: flex; flex-direction: column; gap: 10px; }
+    #cs-right { flex: 1 1 64%; display: flex; flex-direction: column; gap: 10px; }
+    .cs-card { background: #f7f6f2; border: 1px solid #e5e9f0; border-radius: 8px; padding: 10px 13px; }
+    .cs-card-white { background: #ffffff; border: 1px solid #e5e9f0; border-radius: 8px; padding: 10px 13px; }
+    .cs-toggle { display: flex; border: 1px solid #24325c; border-radius: 6px; overflow: hidden; margin-bottom: 8px; }
+    .cs-toggle button { flex: 1; padding: 6px 8px; font-size: 12.2px; font-weight: 600; border: none; background: #fff; color: #24325c; cursor: pointer; }
+    .cs-toggle button.cs-active { background: #24325c; color: #fdfdfb; }
+    .cs-ctrl { margin-bottom: 8px; }
+    .cs-ctrl:last-child { margin-bottom: 0; }
+    .cs-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+    .cs-lbl { font-weight: 600; color: #24325c; font-size: 12.8px; }
+    .cs-val { font-weight: 700; color: #b8842a; font-variant-numeric: tabular-nums; font-size: 13px; }
+    #cs-root input[type="range"] { width: 100%; accent-color: #24325c; cursor: pointer; margin: 2px 0; }
+    .cs-badge { display: inline-block; padding: 3px 9px; border-radius: 12px; font-size: 12px; font-weight: 700; }
+    .cs-ok { background: #e6f4ea; color: #2d6a4f; border: 1px solid #b7dfc5; }
+    .cs-fail { background: #fce8e6; color: #a04434; border: 1px solid #f0b8b2; }
+    .cs-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 6px; font-size: 12.5px; }
+    .cs-k { color: #5a6578; }
+    .cs-v { font-weight: 700; color: #24325c; text-align: right; font-variant-numeric: tabular-nums; }
+    .cs-check { display: flex; align-items: center; gap: 7px; font-size: 12.5px; font-weight: 600; color: #24325c; margin-top: 6px; cursor: pointer; }
+    .cs-note { font-size: 12.2px; color: #5a6578; margin-top: 6px; border-top: 1px solid #e5e9f0; padding-top: 6px; }
+  </style>
+
+  <div id="cs-left">
+    <div class="cs-card">
+      <div style="font-weight:700; color:#24325c; margin-bottom:6px; font-size:13px;">Court Property-Rights Assignment</div>
+      <div class="cs-toggle">
+        <button id="cs-btn-a" class="cs-active" type="button">Ruling A: Farmer bans</button>
+        <button id="cs-btn-b" type="button">Ruling B: Rancher grazes</button>
+      </div>
+
+      <div class="cs-ctrl">
+        <div class="cs-row">
+          <span class="cs-lbl">Damage parameter <i>d</i> (&Pi;<sub>W</sub> = 8 &minus; <i>d</i>x&sup2;)</span>
+          <span class="cs-val" id="cs-d-val">0.50</span>
+        </div>
+        <input id="cs-d" type="range" min="0.15" max="1.00" step="0.05" value="0.50">
+      </div>
+
+      <div class="cs-ctrl">
+        <div class="cs-row">
+          <span class="cs-lbl">Transaction / legal cost <i>T</i></span>
+          <span class="cs-val" id="cs-t-val">0.0</span>
+        </div>
+        <input id="cs-t" type="range" min="0" max="10" step="0.5" value="0">
+      </div>
+
+      <label class="cs-check">
+        <input id="cs-credit" type="checkbox">
+        <span>Credit constraint (payer cash cap = $1.50)</span>
+      </label>
+    </div>
+
+    <div class="cs-card-white" style="flex:1;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+        <span style="font-weight:700; color:#24325c; font-size:13px;">Bargaining Outcome</span>
+        <span id="cs-badge" class="cs-badge cs-ok">Efficient Deal (x = 2.00)</span>
+      </div>
+      <div class="cs-grid">
+        <span class="cs-k">No-deal herd / profits:</span><span class="cs-v" id="cs-nodeal">x=0 | (0.0, 8.0)</span>
+        <span class="cs-k">Efficient herd x<sup>e</sup>:</span><span class="cs-v" id="cs-xe">2.00</span>
+        <span class="cs-k">Gross gains from deal:</span><span class="cs-v" id="cs-gains">4.00</span>
+        <span class="cs-k">Payment range [min, max]:</span><span class="cs-v" id="cs-range">[2.00, 6.00]</span>
+        <span class="cs-k">Equal-split payment:</span><span class="cs-v" id="cs-pay">$4.00 (R &rarr; W)</span>
+        <span class="cs-k">Final profits (R, W):</span><span class="cs-v" id="cs-final">(2.00, 10.00)</span>
+        <span class="cs-k">Net joint surplus:</span><span class="cs-v" id="cs-joint">12.00</span>
+      </div>
+      <div class="cs-note" id="cs-note">Zero transaction costs: both rulings reach x<sup>e</sup> = 2.00; only distribution shifts.</div>
+    </div>
+  </div>
+
+  <div id="cs-right">
+    <svg id="cs-svg" viewBox="0 0 640 430" style="width:100%; max-height:465px; background:#ffffff; border:1px solid #e5e9f0; border-radius:8px;">
+      <!-- Top chart: Marginal profit vs Marginal damage -->
+      <text x="320" y="22" font-size="13.5" font-weight="700" fill="#24325c" text-anchor="middle">Marginal Profit &Pi;'R(x) = 4 &minus; x vs. MEC (&minus;&Pi;'W(x) = 2dx)</text>
+      <g id="cs-grid"></g>
+      <line x1="65" y1="255" x2="590" y2="255" stroke="#24325c" stroke-width="1.6"/>
+      <line x1="65" y1="40" x2="65" y2="255" stroke="#24325c" stroke-width="1.6"/>
+      <text x="328" y="286" font-size="11.5" font-weight="600" fill="#24325c" text-anchor="middle">Herd size x</text>
+      <text x="22" y="150" font-size="11.5" font-weight="600" fill="#24325c" text-anchor="middle" transform="rotate(-90 22 150)">$ per head</text>
+
+      <polygon id="cs-dwl" fill="#a04434" fill-opacity="0.18"/>
+      <line id="cs-mp" stroke="#24325c" stroke-width="2.4"/>
+      <line id="cs-md" stroke="#a04434" stroke-width="2.4"/>
+      <line id="cs-drop-e" stroke="#2d6a4f" stroke-width="1.3" stroke-dasharray="4,3"/>
+      <line id="cs-drop-act" stroke="#b8842a" stroke-width="2" stroke-dasharray="5,3"/>
+      <circle id="cs-pt-e" r="6" fill="#2d6a4f" stroke="#fff" stroke-width="1.5"/>
+      <circle id="cs-pt-act" r="6.5" fill="#b8842a" stroke="#fff" stroke-width="1.5"/>
+      <text id="cs-lbl-e" font-size="11.5" font-weight="700" fill="#2d6a4f"></text>
+      <text id="cs-lbl-act" font-size="11.5" font-weight="700" fill="#b8842a"></text>
+      <text x="145" y="90" font-size="11" font-weight="700" fill="#24325c">&Pi;'R(x)</text>
+      <text id="cs-lbl-md" x="515" y="75" font-size="11" font-weight="700" fill="#a04434">&minus;&Pi;'W(x)</text>
+
+      <!-- Bottom bar: Surplus / Distribution comparison -->
+      <line x1="40" y1="312" x2="600" y2="312" stroke="#e5e9f0" stroke-width="1.2"/>
+      <text x="65" y="334" font-size="12" font-weight="700" fill="#24325c">Final Profit Split (Rancher in navy, Farmer in green, Legal fee T in rust)</text>
+      <rect x="65" y="348" width="520" height="32" rx="5" fill="#f7f6f2" stroke="#e5e9f0"/>
+      <rect id="cs-bar-r" x="65" y="348" height="32" rx="4" fill="#24325c"/>
+      <rect id="cs-bar-w" y="348" height="32" fill="#2d6a4f"/>
+      <rect id="cs-bar-t" y="348" height="32" fill="#a04434" fill-opacity="0.75"/>
+      <text id="cs-bar-lbl-r" y="368" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle"></text>
+      <text id="cs-bar-lbl-w" y="368" font-size="11.5" font-weight="700" fill="#ffffff" text-anchor="middle"></text>
+      <text id="cs-bar-lbl-t" y="368" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle"></text>
+      <text id="cs-bar-foot" x="65" y="404" font-size="11.2" fill="#5a6578"></text>
+    </svg>
+  </div>
+
+  <script>
+  (function () {
+    const ns = "http://www.w3.org/2000/svg";
+    let ruling = "A"; // A = Farmer bans (x0=0), B = Rancher grazes (x0=4)
+
+    const xMin = 0, xMax = 5, yMin = 0, yMax = 6;
+    const gx0 = 65, gx1 = 590, gy0 = 255, gy1 = 40;
+    const sx = x => gx0 + ((x - xMin) / (xMax - xMin)) * (gx1 - gx0);
+    const sy = y => gy0 - ((y - yMin) / (yMax - yMin)) * (gy0 - gy1);
+
+    // Build grid once
+    const grid = document.getElementById("cs-grid");
+    for (let x = 0; x <= 5; x++) {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", sx(x)); l.setAttribute("y1", gy1);
+      l.setAttribute("x2", sx(x)); l.setAttribute("y2", gy0);
+      l.setAttribute("stroke", "#eef1f6"); grid.appendChild(l);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", sx(x)); t.setAttribute("y", gy0 + 15);
+      t.setAttribute("font-size", "10.5"); t.setAttribute("fill", "#5a6578");
+      t.setAttribute("text-anchor", "middle"); t.textContent = x;
+      grid.appendChild(t);
+    }
+    for (let y = 0; y <= 6; y += 2) {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", gx0); l.setAttribute("y1", sy(y));
+      l.setAttribute("x2", gx1); l.setAttribute("y2", sy(y));
+      l.setAttribute("stroke", "#eef1f6"); grid.appendChild(l);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", gx0 - 8); t.setAttribute("y", sy(y) + 3.5);
+      t.setAttribute("font-size", "10.5"); t.setAttribute("fill", "#5a6578");
+      t.setAttribute("text-anchor", "end"); t.textContent = y;
+      grid.appendChild(t);
+    }
+
+    const piR = x => 4 * x - 0.5 * x * x;
+    const piW = (x, d) => 8 - d * x * x;
+
+    function update() {
+      const d = parseFloat(document.getElementById("cs-d").value);
+      const T = parseFloat(document.getElementById("cs-t").value);
+      const creditOn = document.getElementById("cs-credit").checked;
+      const cap = 1.50;
+
+      document.getElementById("cs-d-val").textContent = d.toFixed(2);
+      document.getElementById("cs-t-val").textContent = T.toFixed(1);
+
+      const xPriv = 4.0;
+      const xe = 4.0 / (1.0 + 2.0 * d);
+      const yInt = 4.0 - xe;
+
+      const x0 = (ruling === "A") ? 0.0 : xPriv;
+      const r0 = piR(x0), w0 = piW(x0, d), j0 = r0 + w0;
+      const re = piR(xe), we = piW(xe, d), je = re + we;
+      const gains = je - j0;
+
+      let minAcc, maxOff, payer;
+      if (ruling === "A") {
+        // Rancher pays Farmer to allow xe
+        minAcc = w0 - we;
+        maxOff = re - r0;
+        payer = "R → W";
+      } else {
+        // Farmer pays Rancher to cut to xe
+        minAcc = r0 - re;
+        maxOff = we - w0;
+        payer = "W → R";
+      }
+
+      const eqPay = 0.5 * (minAcc + maxOff);
+      const blockedByT = (gains <= T);
+      const blockedByCredit = creditOn && (minAcc + 0.5 * T > cap);
+      const deal = !blockedByT && !blockedByCredit;
+
+      const xAct = deal ? xe : x0;
+      let rFin, wFin, feePaid = 0;
+      if (deal) {
+        feePaid = T;
+        if (ruling === "A") {
+          rFin = re - eqPay - 0.5 * T;
+          wFin = we + eqPay - 0.5 * T;
+        } else {
+          rFin = re + eqPay - 0.5 * T;
+          wFin = we - eqPay - 0.5 * T;
+        }
+      } else {
+        rFin = r0;
+        wFin = w0;
+      }
+      const jFin = rFin + wFin;
+
+      // Update curves
+      const mp = document.getElementById("cs-mp");
+      mp.setAttribute("x1", sx(0)); mp.setAttribute("y1", sy(4));
+      mp.setAttribute("x2", sx(4)); mp.setAttribute("y2", sy(0));
+
+      const xMdEnd = Math.min(5, yMax / (2 * d));
+      const md = document.getElementById("cs-md");
+      md.setAttribute("x1", sx(0)); md.setAttribute("y1", sy(0));
+      md.setAttribute("x2", sx(xMdEnd)); md.setAttribute("y2", sy(2 * d * xMdEnd));
+
+      const lblMd = document.getElementById("cs-lbl-md");
+      lblMd.setAttribute("x", Math.min(540, sx(xMdEnd) - 10));
+      lblMd.setAttribute("y", Math.max(58, sy(2 * d * xMdEnd) + 18));
+
+      // DWL polygon if no deal
+      const dwl = document.getElementById("cs-dwl");
+      if (!deal) {
+        if (ruling === "B") {
+          const yMd4 = Math.min(yMax, 2 * d * 4);
+          dwl.setAttribute("points", `${sx(xe)},${sy(yInt)} ${sx(4)},${sy(0)} ${sx(4)},${sy(yMd4)}`);
+        } else {
+          dwl.setAttribute("points", `${sx(0)},${sy(4)} ${sx(0)},${sy(0)} ${sx(xe)},${sy(yInt)}`);
+        }
+      } else {
+        dwl.setAttribute("points", "");
+      }
+
+      // Drop lines & dots
+      const de = document.getElementById("cs-drop-e");
+      de.setAttribute("x1", sx(xe)); de.setAttribute("y1", sy(0));
+      de.setAttribute("x2", sx(xe)); de.setAttribute("y2", sy(yInt));
+      document.getElementById("cs-pt-e").setAttribute("cx", sx(xe));
+      document.getElementById("cs-pt-e").setAttribute("cy", sy(yInt));
+      const le = document.getElementById("cs-lbl-e");
+      le.setAttribute("x", sx(xe) + 8); le.setAttribute("y", sy(yInt) - 8);
+      le.textContent = `xᵉ = ${xe.toFixed(2)}`;
+
+      const da = document.getElementById("cs-drop-act");
+      da.setAttribute("x1", sx(xAct)); da.setAttribute("y1", sy(0));
+      da.setAttribute("x2", sx(xAct)); da.setAttribute("y2", sy(4 - xAct));
+      document.getElementById("cs-pt-act").setAttribute("cx", sx(xAct));
+      document.getElementById("cs-pt-act").setAttribute("cy", sy(Math.max(0, 4 - xAct)));
+      const la = document.getElementById("cs-lbl-act");
+      la.setAttribute("x", sx(xAct) + (xAct > 3.5 ? -58 : 8));
+      la.setAttribute("y", sy(Math.max(0, 4 - xAct)) + 16);
+      la.textContent = deal ? "" : `No deal (x=${x0})`;
+
+      // Readouts
+      const badge = document.getElementById("cs-badge");
+      if (deal) {
+        badge.className = "cs-badge cs-ok";
+        badge.textContent = `Efficient Deal (x = ${xe.toFixed(2)})`;
+      } else if (blockedByCredit && !blockedByT) {
+        badge.className = "cs-badge cs-fail";
+        badge.textContent = `Credit-Blocked (x = ${x0})`;
+      } else {
+        badge.className = "cs-badge cs-fail";
+        badge.textContent = `No Deal: T ≥ Gains (x = ${x0})`;
+      }
+
+      document.getElementById("cs-nodeal").textContent = `x=${x0} | (${r0.toFixed(1)}, ${w0.toFixed(1)})`;
+      document.getElementById("cs-xe").textContent = xe.toFixed(2);
+      document.getElementById("cs-gains").textContent = gains.toFixed(2);
+      document.getElementById("cs-range").textContent = `[${minAcc.toFixed(2)}, ${maxOff.toFixed(2)}]`;
+      document.getElementById("cs-pay").textContent = deal ? `$${eqPay.toFixed(2)} (${payer})` : "No transfer";
+      document.getElementById("cs-final").textContent = `(${rFin.toFixed(2)}, ${wFin.toFixed(2)})`;
+      document.getElementById("cs-joint").textContent = jFin.toFixed(2);
+
+      const note = document.getElementById("cs-note");
+      if (deal && T === 0) {
+        note.innerHTML = `Coase invariance holds: both rulings reach <b>x<sup>e</sup> = ${xe.toFixed(2)}</b>, but Ruling ${ruling} shifts surplus toward the right-holder.`;
+      } else if (deal) {
+        note.innerHTML = `Deal still worthwhile (gains ${gains.toFixed(2)} &gt; fee ${T.toFixed(1)}), leaving net joint surplus <b>${jFin.toFixed(2)}</b>.`;
+      } else if (blockedByCredit && !blockedByT) {
+        note.innerHTML = `<b>BH 14.14 Credit Failure:</b> minimum required payment ($${(minAcc + 0.5*T).toFixed(2)}) exceeds payer's $1.50 cash cap &rArr; DWL persists!`;
+      } else {
+        note.innerHTML = `<b>Coase Breakdown:</b> legal fee T = ${T.toFixed(1)} exceeds gains (${gains.toFixed(2)}). Compare net joint surplus across Rulings A &amp; B!`;
+      }
+
+      // Surplus bar (scale max = 16)
+      const scale = 520 / 16.0;
+      const wR = Math.max(0, rFin) * scale;
+      const wW = Math.max(0, wFin) * scale;
+      const wT = Math.max(0, feePaid) * scale;
+      document.getElementById("cs-bar-r").setAttribute("width", wR.toFixed(1));
+      document.getElementById("cs-bar-w").setAttribute("x", (65 + wR).toFixed(1));
+      document.getElementById("cs-bar-w").setAttribute("width", wW.toFixed(1));
+      document.getElementById("cs-bar-t").setAttribute("x", (65 + wR + wW).toFixed(1));
+      document.getElementById("cs-bar-t").setAttribute("width", wT.toFixed(1));
+
+      const lr = document.getElementById("cs-bar-lbl-r");
+      lr.setAttribute("x", (65 + wR / 2).toFixed(1));
+      lr.textContent = wR > 42 ? `R: ${rFin.toFixed(1)}` : "";
+      const lw = document.getElementById("cs-bar-lbl-w");
+      lw.setAttribute("x", (65 + wR + wW / 2).toFixed(1));
+      lw.textContent = wW > 42 ? `W: ${wFin.toFixed(1)}` : "";
+      const lt = document.getElementById("cs-bar-lbl-t");
+      lt.setAttribute("x", (65 + wR + wW + wT / 2).toFixed(1));
+      lt.textContent = wT > 34 ? `T: ${feePaid.toFixed(1)}` : "";
+
+      document.getElementById("cs-bar-foot").textContent =
+        `First-best joint profit = ${je.toFixed(2)}  |  Actual net joint = ${jFin.toFixed(2)}  |  Efficiency loss (DWL + T) = ${(je - jFin).toFixed(2)}`;
+    }
+
+    document.getElementById("cs-btn-a").addEventListener("click", () => {
+      ruling = "A";
+      document.getElementById("cs-btn-a").classList.add("cs-active");
+      document.getElementById("cs-btn-b").classList.remove("cs-active");
+      update();
+    });
+    document.getElementById("cs-btn-b").addEventListener("click", () => {
+      ruling = "B";
+      document.getElementById("cs-btn-b").classList.add("cs-active");
+      document.getElementById("cs-btn-a").classList.remove("cs-active");
+      update();
+    });
+    ["cs-d", "cs-t", "cs-credit"].forEach(id => document.getElementById(id).addEventListener("input", update));
+    update();
+  })();
+  </script>
+</div>
+```
+
+---
+
+## Coase & the Emergence of a Land Market {.compact}
+
+Two farmers share total land $\bar{T} = 10$ with clearing cost $c$ and concave production $F(T) = \sqrt{T}$ *(from Conning's land-tenure model)*:
+
+![](figs/fig_coase_land_market.png){fig-align="center" width="96%"}
+
+::: {.incremental}
+- **Open frontier (left):** land is abundant; both clear until $P \cdot F_T(T_i) = c$. No congestion, **zero land rent**.
+- **Land scarcity (right):** population or price rises; customary first-mover A claims $T_0 = 8$, leaving B with $2 \implies F_T^A < F_T^B$ (shaded **DWL**).
+- **Coasean rental market vs. tenure insecurity:** costless bargaining lets B rent 3 acres from A ($E^*$, rent $r^* > c$). **Why it fails:** if customary tenure treats renting out as evidence A *"does not need the land"* (risking expropriation or squatting), A farms inefficiently rather than renting!
+:::
+
+---
+
+## Part II:<br> Public Goods and<br>$N$-Player Voluntary Provision {.divider}
+
+Vertical summation, the Samuelson condition, and free-riding
+
+---
+
+## Public Goods & the Samuelson Condition {.compact}
+
+Because a **public good** $G$ is **non-rival**, one unit produced is consumed simultaneously by every citizen ($G_1 = G_2 = \dots = G_N = G$).
+
+![](figs/fig_public_good_vertical.png){fig-align="center" width="96%"}
+
+::: {.incremental}
+- **Private good (left):** sum quantities **horizontally** at a common price ($MRS_i = p = MC$).
+- **Public good (right):** sum marginal valuations **vertically** at a common quantity (**Samuelson 1954**):
+  $$\sum_{i=1}^N MRS_i(G^*) = MRT(G^*) \qquad \Big(\text{in dollars: } \sum_{i=1}^N MB_i(G^*) = MC\Big).$$
+- **Knowledge, ideas & IP trade-off:** non-rival goods have $MC \approx 0$ once created; patents or paywalls fund R&D by making ideas *excludable*, but create static monopoly DWL ($p > 0$).
+:::
+
+---
+
+## Voluntary Provision as an $N$-Player Game {.compact}
+
+Suppose $N$ identical citizens each voluntarily contribute $g_i \ge 0$ to a public good $G = \sum_{j=1}^N g_j$ with unit cost $1$ and quasi-linear payoff:
+$$u_i(g_i, g_{-i}) = \alpha \ln\!\left(g_i + G_{-i}\right) - g_i, \qquad G_{-i} \equiv \sum_{j \neq i} g_j.$$
+
+::: {.incremental}
+1. **Individual FOC (Nash equilibrium):** taking $G_{-i}$ as given,
+   $$\frac{\partial u_i}{\partial g_i} = \frac{\alpha}{G^N} - 1 = 0 \implies G^N = \alpha \quad \text{(independent of } N\text{!)}.$$
+2. **Social planner (Samuelson condition):** maximizing $\sum_{i=1}^N u_i = N\alpha \ln G - G$ sets
+   $$\frac{N\alpha}{G^*} = 1 \implies G^* = N\alpha.$$
+3. **Free-riding scales with $N$:** $G^N / G^* = 1/N$. Each person ignores the $(N-1)$ positive spillovers on others!
+4. **Crowding out:** if the government taxes $\$1$ from citizen $i$ to fund $G$, citizen $i$ cuts voluntary giving by $\$1$—leaving $G^N$ unchanged unless non-contributors are also taxed.
+:::
+
+---
+
+## Can Prices or Voting Fix Public Goods? (NS 19) {.compact}
+
+:::: {.columns}
+::: {.column width="50%"}
+### Lindahl Equilibrium (Personalized Prices)
+- Charge each citizen $i$ a personalized tax share $p_i = MRS_i(G^*)$ so $\sum_i p_i = MC$.
+- At those prices, every citizen unanimously demands the **same** efficient quantity $G^*$.
+- **Why it fails in practice:** **preference revelation**. Since $p_i$ rises with your reported valuation, every citizen has a dominant incentive to understate $MRS_i$ and free-ride on others' payments.
+:::
+
+::: {.column width="50%"}
+### Majority Voting & the Median Voter
+- When markets fail, communities vote on public-good spending $G$ financed by a fixed tax rule (e.g., equal per-capita tax $MC/N$).
+- If preferences over $G$ are **single-peaked**, pairwise majority voting selects the **median voter's** preferred level $G_m$.
+- **Caveat:** Efficiency depends on the **mean** valuation ($\frac{1}{N}\sum MB_i = MC/N$), not the **median**—voting can still under- or over-provide when preferences are skewed.
+:::
+::::
+
+---
+
+## Part III:<br> The Commons and<br>$N$-Player Games {.divider}
+
+Static congestion, dynamic over-harvesting, Ostrom, and AI model collapse
+
+---
+
+## Static $N$-Player Commons: From 2 Fishers to $N$ Users {.compact}
+
+Generalize the shared lake of **PS1 Q1** to $N$ symmetric fishers choosing effort $e_i \ge 0$, where congestion lowers catch per hour:
+$$u_i(e_i, e_{-i}) = \Bigl(12 - \sum_{j=1}^N e_j\Bigr) e_i.$$
+
+:::: {.columns}
+::: {.column width="42%"}
+::: {.incremental}
+- **Best response:** $\frac{\partial u_i}{\partial e_i} = 12 - 2e_i - E_{-i} = 0 \implies e_i^{BR} = 6 - \tfrac{1}{2}E_{-i}$.
+- **Symmetric Nash:** $e_i^N = \frac{12}{N+1}$, total effort $E^N = \frac{12N}{N+1}$.
+- **Planner optimum:** max $(12 - E)E \implies E^* = 6$ ($e_i^* = 6/N$), max rent $R^* = 36$.
+- **Rent dissipation:**
+  $$\frac{R^N}{R^*} = \frac{4N}{(N+1)^2} \xrightarrow{N\to\infty} 0.$$
+:::
+:::
+
+::: {.column width="58%"}
+![](figs/fig_commons_n_players.png){fig-align="center" width="100%"}
+:::
+::::
+
+---
+
+## Dynamic Commons: A Concrete $N = 3$ Village Forest {.compact}
+
+Three villagers share an unowned forest of $y = 12$ trees over **two dates**. Today each cuts $h_i$; whatever remains, $12 - h_1 - h_2 - h_3$, is split **equally three ways** tomorrow. With log utility and no discounting:
+$$U_1(h_1; h_2, h_3) = \ln h_1 + \ln\!\left(\frac{12 - h_1 - h_2 - h_3}{3}\right).$$
+
+::: {.incremental}
+1. **Social planner** ($r = 0$, smooths consumption): $h_i^* = 2$ today, $c_{\text{tomorrow}}^* = 2 \implies U_i^* = \ln 2 + \ln 2 = \ln 4 \approx 1.39$.
+2. **Villager 1's best response** (taking $h_2, h_3$ as given):
+   $$\frac{1}{h_1} - \frac{1}{12 - h_1 - h_2 - h_3} = 0 \implies h_1^{BR} = \frac{12 - h_2 - h_3}{2}.$$
+3. **Symmetric Nash equilibrium ($h_1 = h_2 = h_3 = h^N$):**
+   $$2h^N = 12 - 2h^N \implies h^N = 3 \text{ today (9 cut!)}, \quad c_{\text{tomorrow}}^N = \frac{12 - 9}{3} = 1 \implies U_i^N = \ln 3 \approx 1.10 < \ln 4.$$
+:::
+
+::: {.fragment}
+> **What is lost?** All $12$ trees are still consumed either way—yet everyone is strictly worse off because **unowned property breaks consumption smoothing**!
+:::
+
+---
+
+## Dynamic Commons: General $N$ and the Nash Euler Equation {.compact}
+
+Now let **$N$ villagers** share $y$ trees: $U_i = \ln h_i + \ln\!\bigl(\frac{y - h_i - H_{-i}}{N}\bigr)$, where $H = \sum_{j=1}^N h_j$.
+
+::: {.incremental}
+- **Best response:** $h_i^{BR}(H_{-i}) = \frac{y - H_{-i}}{2}$.
+- **Symmetric Nash vs. Planner:**
+  $$h_i^N = \frac{y}{N+1} \;\;>\;\; h_i^* = \frac{y}{2N}, \qquad H^N = \frac{N}{N+1}\,y \xrightarrow{N\to\infty} y \text{ (total exhaustion today!)}.$$
+- **Rewrite Villager $i$'s FOC as a Topic 5 Euler equation:** since $c_{\text{tomorrow}} = (y - H)/N$, we have $u'(c_{\text{tomorrow}}) = \frac{N}{y - H}$, so $\frac{1}{h_i} = \frac{1}{y - H}$ becomes:
+  $$u'(c_{\text{today}}) = \frac{1}{N}\,u'(c_{\text{tomorrow}}) \quad \Longleftrightarrow \quad 1 + r_{\text{eff}} = \frac{1}{N} \implies r_{\text{eff}} = \frac{1}{N} - 1 < 0.$$
+:::
+
+::: {.fragment}
+::: {.callout-note}
+## Intuition & PS3 Q6 Connection
+If you leave 1 extra tree standing today, you only get **$1/N$** of it tomorrow—the other $(N-1)/N$ goes to your neighbors. That is equivalent to saving at a **negative interest rate** ($-66.7\%$ for $N=3$; **$-50\%$ for $N=2$ in PS3 Q6**!).
+:::
+:::
+
+---
+
+## Interactive: $N$-Player Commons & Public Good Simulator {.compact}
+
+```{=html}
+<div id="np-root">
+  <style>
+    #np-root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: #1c2430;
+      background: #fdfdfb;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+    }
+    #np-root * { box-sizing: border-box; }
+    #np-left { flex: 0 0 36%; min-width: 310px; display: flex; flex-direction: column; gap: 10px; }
+    #np-right { flex: 1 1 64%; display: flex; flex-direction: column; }
+    .np-card { background: #f7f6f2; border: 1px solid #e5e9f0; border-radius: 8px; padding: 10px 13px; }
+    .np-card-white { background: #ffffff; border: 1px solid #e5e9f0; border-radius: 8px; padding: 10px 13px; flex: 1; }
+    .np-tabs { display: flex; border: 1px solid #24325c; border-radius: 6px; overflow: hidden; margin-bottom: 10px; }
+    .np-tabs button { flex: 1; padding: 6px 5px; font-size: 11.8px; font-weight: 600; border: none; background: #fff; color: #24325c; cursor: pointer; }
+    .np-tabs button.np-active { background: #24325c; color: #fdfdfb; }
+    .np-ctrl { margin-bottom: 9px; }
+    .np-ctrl:last-child { margin-bottom: 0; }
+    .np-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+    .np-lbl { font-weight: 600; color: #24325c; font-size: 12.8px; }
+    .np-val { font-weight: 700; color: #b8842a; font-variant-numeric: tabular-nums; font-size: 13px; }
+    #np-root input[type="range"] { width: 100%; accent-color: #24325c; cursor: pointer; margin: 2px 0; }
+    .np-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; margin-top: 6px; font-size: 12.5px; }
+    .np-k { color: #5a6578; }
+    .np-v { font-weight: 700; color: #24325c; text-align: right; font-variant-numeric: tabular-nums; }
+    .np-btn { margin-top: 8px; width: 100%; padding: 6px 10px; background: #2d6a4f; color: #fff; border: none; border-radius: 6px; font-size: 12.2px; font-weight: 600; cursor: pointer; }
+    .np-btn:hover { background: #23533d; }
+    .np-note { font-size: 12.2px; color: #5a6578; margin-top: 7px; border-top: 1px solid #e5e9f0; padding-top: 6px; }
+  </style>
+
+  <div id="np-left">
+    <div class="np-card">
+      <div class="np-tabs">
+        <button class="np-tab np-active" data-mode="static" type="button">Static Commons</button>
+        <button class="np-tab" data-mode="dynamic" type="button">Dynamic Forest</button>
+        <button class="np-tab" data-mode="public" type="button">Public Good</button>
+      </div>
+
+      <div class="np-ctrl">
+        <div class="np-row">
+          <span class="np-lbl">Number of players <i>N</i></span>
+          <span class="np-val" id="np-n-val">3</span>
+        </div>
+        <input id="np-n" type="range" min="1" max="20" step="1" value="3">
+      </div>
+
+      <div class="np-ctrl" id="np-tau-wrap">
+        <div class="np-row">
+          <span class="np-lbl" id="np-tau-lbl">Pigouvian tax / norm &tau;</span>
+          <span class="np-val" id="np-tau-val">0.00</span>
+        </div>
+        <input id="np-tau" type="range" min="0" max="6" step="0.1" value="0">
+      </div>
+
+      <button id="np-opt-btn" class="np-btn" type="button">Set Optimal Pigouvian &tau;*</button>
+    </div>
+
+    <div class="np-card-white">
+      <div style="font-weight:700; color:#24325c; font-size:13px; margin-bottom:4px;" id="np-title">Static Commons: u<sub>i</sub> = (12 &minus; E)e<sub>i</sub> &minus; &tau;e<sub>i</sub></div>
+      <div class="np-grid">
+        <span class="np-k" id="np-k1">Nash aggregate E<sup>N</sup>:</span><span class="np-v" id="np-v1">9.00</span>
+        <span class="np-k" id="np-k2">Planner aggregate E*:</span><span class="np-v" id="np-v2">6.00</span>
+        <span class="np-k" id="np-k3">Per-player choice:</span><span class="np-v" id="np-v3">3.00 (opt: 2.00)</span>
+        <span class="np-k" id="np-k4">Efficiency (% of 1st-best):</span><span class="np-v" id="np-v4">75.0%</span>
+        <span class="np-k" id="np-k5">Optimal wedge &tau;*:</span><span class="np-v" id="np-v5">4.00</span>
+      </div>
+      <div class="np-note" id="np-note">At N = 3 with &tau; = 0, fishers exert 50% too much effort and dissipate 25% of potential rent.</div>
+    </div>
+  </div>
+
+  <div id="np-right">
+    <svg id="np-svg" viewBox="0 0 640 430" style="width:100%; max-height:465px; background:#ffffff; border:1px solid #e5e9f0; border-radius:8px;">
+      <!-- Top half: Efficiency / Outcome vs N -->
+      <text id="np-svg-title" x="320" y="22" font-size="13.5" font-weight="700" fill="#24325c" text-anchor="middle">Aggregate Outcome &amp; Efficiency as Group Size N Grows</text>
+      <g id="np-grid"></g>
+      <line x1="68" y1="235" x2="595" y2="235" stroke="#24325c" stroke-width="1.6"/>
+      <line x1="68" y1="42" x2="68" y2="235" stroke="#24325c" stroke-width="1.6"/>
+      <text x="332" y="266" font-size="11.5" font-weight="600" fill="#24325c" text-anchor="middle">Number of players N</text>
+      <text id="np-ylab" x="22" y="140" font-size="11.5" font-weight="600" fill="#24325c" text-anchor="middle" transform="rotate(-90 22 140)">Rent captured (% of R*)</text>
+
+      <path id="np-curve-0" fill="none" stroke="#a04434" stroke-width="2.2" stroke-dasharray="5,4" opacity="0.55"/>
+      <path id="np-curve-tau" fill="none" stroke="#2d6a4f" stroke-width="2.6"/>
+      <line id="np-vline" stroke="#b8842a" stroke-width="1.4" stroke-dasharray="4,3"/>
+      <circle id="np-dot-0" r="5" fill="#a04434" stroke="#fff" stroke-width="1.4"/>
+      <circle id="np-dot-tau" r="6.5" fill="#2d6a4f" stroke="#fff" stroke-width="1.5"/>
+      <text id="np-lbl-cur" font-size="11.5" font-weight="700" fill="#2d6a4f"></text>
+
+      <!-- Bottom comparison bars -->
+      <line x1="40" y1="292" x2="600" y2="292" stroke="#e5e9f0" stroke-width="1.2"/>
+      <text id="np-bar-title" x="68" y="314" font-size="12" font-weight="700" fill="#24325c">Aggregate Choice: Nash (with &tau;) vs. Social Optimum</text>
+
+      <text x="68" y="346" font-size="11.5" font-weight="600" fill="#a04434">Nash (current &tau;):</text>
+      <rect x="180" y="332" width="400" height="20" rx="4" fill="#f7f6f2" stroke="#e5e9f0"/>
+      <rect id="np-b-nash" x="180" y="332" height="20" rx="4" fill="#a04434"/>
+      <text id="np-b-nash-t" y="346" font-size="11" font-weight="700" fill="#24325c"></text>
+
+      <text x="68" y="382" font-size="11.5" font-weight="600" fill="#2d6a4f">Planner Optimum:</text>
+      <rect x="180" y="368" width="400" height="20" rx="4" fill="#f7f6f2" stroke="#e5e9f0"/>
+      <rect id="np-b-opt" x="180" y="368" height="20" rx="4" fill="#2d6a4f"/>
+      <text id="np-b-opt-t" y="382" font-size="11" font-weight="700" fill="#24325c"></text>
+
+      <text id="np-foot" x="68" y="412" font-size="11.2" fill="#5a6578"></text>
+    </svg>
+  </div>
+
+  <script>
+  (function () {
+    const ns = "http://www.w3.org/2000/svg";
+    let mode = "static";
+    const gx0 = 68, gx1 = 595, gy0 = 235, gy1 = 42;
+    const sx = n => gx0 + ((n - 1) / 19) * (gx1 - gx0);
+    const sy = pct => gy0 - (Math.max(0, Math.min(105, pct)) / 105) * (gy0 - gy1);
+
+    const grid = document.getElementById("np-grid");
+    [1, 5, 10, 15, 20].forEach(n => {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", sx(n)); l.setAttribute("y1", gy1);
+      l.setAttribute("x2", sx(n)); l.setAttribute("y2", gy0);
+      l.setAttribute("stroke", "#eef1f6"); grid.appendChild(l);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", sx(n)); t.setAttribute("y", gy0 + 15);
+      t.setAttribute("font-size", "10.5"); t.setAttribute("fill", "#5a6578");
+      t.setAttribute("text-anchor", "middle"); t.textContent = n;
+      grid.appendChild(t);
+    });
+    [0, 25, 50, 75, 100].forEach(p => {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", gx0); l.setAttribute("y1", sy(p));
+      l.setAttribute("x2", gx1); l.setAttribute("y2", sy(p));
+      l.setAttribute("stroke", "#eef1f6"); grid.appendChild(l);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", gx0 - 8); t.setAttribute("y", sy(p) + 3.5);
+      t.setAttribute("font-size", "10.5"); t.setAttribute("fill", "#5a6578");
+      t.setAttribute("text-anchor", "end"); t.textContent = p + "%";
+      grid.appendChild(t);
+    });
+
+    const elN = document.getElementById("np-n");
+    const elTau = document.getElementById("np-tau");
+
+    function evalMode(m, N, tau) {
+      if (m === "static") {
+        // u_i = (12 - E) e_i - tau e_i => E^N = N*(12 - tau)/(N+1), E* = 6, R(E) = (12-E)E
+        const En = Math.max(0, N * (12 - tau) / (N + 1));
+        const Eopt = 6.0;
+        const rent = Math.max(0, (12 - En) * En);
+        const eff = 100 * rent / 36.0;
+        const tauStar = 6.0 * (N - 1) / N;
+        return { nash: En, opt: Eopt, perN: En / N, perOpt: Eopt / N, eff, tauStar, maxBar: 12 };
+      } else if (m === "dynamic") {
+        // Forest y = 12, N villagers; tau = % conservation subsidy / property-security share in [0, 1]
+        // Effective tomorrow return k = 1/N + tau*(1 - 1/N). FOC: 1/h = k / ((y-Nh)/N) => h = y / (N*(1 + k) - (N-1)? Wait:
+        // Exact Euler: c2/c1 = k => (y - H)/(N*h) = k => y - N*h = N*k*h => h = y / (N*(1+k))
+        // Check tau=0: k=1/N => h = y / (N + 1)! Check tau=1: k=1 => h = y / (2N) = h*!
+        const sec = Math.min(1, tau);
+        const k = (1 / N) + sec * (1 - 1 / N);
+        const hN = 12.0 / (N * (1 + k));
+        const Hn = N * hN;
+        const Hopt = 6.0;
+        const c2N = (12.0 - Hn) / N;
+        const hOpt = 6.0 / N;
+        // Utility ratio relative to geometric mean consumption: sqrt(hN * c2N) / hOpt (in %)
+        const eff = 100 * Math.sqrt(Math.max(0, hN * c2N)) / hOpt;
+        return { nash: Hn, opt: Hopt, perN: hN, perOpt: hOpt, eff, tauStar: 1.0, maxBar: 12, rEff: (k - 1) * 100 };
+      } else {
+        // Public good: u_i = 2 ln(G) - (1 - s) g_i, subsidy rate s = tau in [0, 0.95]
+        // FOC: 2/G = 1 - s => G^N = 2 / (1 - s); Planner G* = 2N.
+        // Optimal subsidy s* = (N - 1) / N.
+        const s = Math.min(0.95, tau);
+        const Gn = 2.0 / (1.0 - s);
+        const Gopt = 2.0 * N;
+        // Efficiency metric: G^N / G* capped or welfare ratio; use simple provision ratio min(100, 100*Gn/Gopt) penalized if overprovided
+        const ratio = Gn / Gopt;
+        const eff = 100 * Math.max(0, 1 - Math.abs(Math.log(ratio)) / Math.max(1, Math.log(Math.max(2, N))));
+        const effClean = (ratio <= 1) ? 100 * ratio : 100 / ratio;
+        return { nash: Gn, opt: Gopt, perN: Gn / N, perOpt: 2.0, eff: effClean, tauStar: (N - 1) / N, maxBar: Math.max(40, Gopt * 1.1) };
+      }
+    }
+
+    function configureControls() {
+      const lbl = document.getElementById("np-tau-lbl");
+      if (mode === "static") {
+        lbl.innerHTML = "Pigouvian effort tax &tau;";
+        elTau.min = "0"; elTau.max = "6"; elTau.step = "0.1"; elTau.value = "0";
+      } else if (mode === "dynamic") {
+        lbl.innerHTML = "Property security / norm &theta; &isin; [0,1]";
+        elTau.min = "0"; elTau.max = "1"; elTau.step = "0.05"; elTau.value = "0";
+      } else {
+        lbl.innerHTML = "Matching subsidy rate <i>s</i> &isin; [0, 0.95]";
+        elTau.min = "0"; elTau.max = "0.95"; elTau.step = "0.05"; elTau.value = "0";
+      }
+    }
+
+    function update() {
+      const N = parseInt(elN.value, 10);
+      const tau = parseFloat(elTau.value);
+      document.getElementById("np-n-val").textContent = N;
+      document.getElementById("np-tau-val").textContent = tau.toFixed(2);
+
+      const cur = evalMode(mode, N, tau);
+      const cur0 = evalMode(mode, N, 0);
+
+      // Build curves across N=1..20
+      let d0 = "", dT = "";
+      for (let k = 1; k <= 20; k++) {
+        const r0 = evalMode(mode, k, 0);
+        const rT = evalMode(mode, k, tau);
+        d0 += (k === 1 ? "M" : "L") + sx(k).toFixed(1) + "," + sy(r0.eff).toFixed(1) + " ";
+        dT += (k === 1 ? "M" : "L") + sx(k).toFixed(1) + "," + sy(rT.eff).toFixed(1) + " ";
+      }
+      document.getElementById("np-curve-0").setAttribute("d", d0);
+      document.getElementById("np-curve-tau").setAttribute("d", dT);
+
+      const vl = document.getElementById("np-vline");
+      vl.setAttribute("x1", sx(N)); vl.setAttribute("y1", gy1);
+      vl.setAttribute("x2", sx(N)); vl.setAttribute("y2", gy0);
+      document.getElementById("np-dot-0").setAttribute("cx", sx(N));
+      document.getElementById("np-dot-0").setAttribute("cy", sy(cur0.eff));
+      document.getElementById("np-dot-tau").setAttribute("cx", sx(N));
+      document.getElementById("np-dot-tau").setAttribute("cy", sy(cur.eff));
+
+      const lc = document.getElementById("np-lbl-cur");
+      lc.setAttribute("x", sx(N) + (N > 15 ? -62 : 10));
+      lc.setAttribute("y", sy(cur.eff) - 8);
+      lc.textContent = `${cur.eff.toFixed(0)}%`;
+
+      // Bars
+      const wN = Math.min(400, (cur.nash / cur.maxBar) * 400);
+      const wO = Math.min(400, (cur.opt / cur.maxBar) * 400);
+      document.getElementById("np-b-nash").setAttribute("width", Math.max(2, wN).toFixed(1));
+      document.getElementById("np-b-opt").setAttribute("width", Math.max(2, wO).toFixed(1));
+      const tn = document.getElementById("np-b-nash-t");
+      tn.setAttribute("x", Math.min(585, 186 + wN).toFixed(1));
+      tn.textContent = cur.nash.toFixed(2);
+      const to = document.getElementById("np-b-opt-t");
+      to.setAttribute("x", Math.min(585, 186 + wO).toFixed(1));
+      to.textContent = cur.opt.toFixed(2);
+
+      // Mode-specific labels
+      if (mode === "static") {
+        document.getElementById("np-title").innerHTML = "Static Commons: u<sub>i</sub> = (12 &minus; E)e<sub>i</sub> &minus; &tau;e<sub>i</sub>";
+        document.getElementById("np-ylab").textContent = "Rent captured (% of R*)";
+        document.getElementById("np-k1").innerHTML = "Nash total effort E<sup>N</sup>:";
+        document.getElementById("np-k2").innerHTML = "Planner total effort E*:";
+        document.getElementById("np-k4").textContent = "Rent captured (% of R*):";
+        document.getElementById("np-k5").innerHTML = "Optimal tax &tau;*:";
+        document.getElementById("np-v5").textContent = cur.tauStar.toFixed(2);
+        document.getElementById("np-note").innerHTML = `At N = ${N}, setting &tau;* = 6(N&minus;1)/N = <b>${cur.tauStar.toFixed(2)}</b> internalizes the congestion externality and restores 100% of rent.`;
+        document.getElementById("np-foot").textContent = "Dashed rust curve = unregulated Nash (τ = 0); solid green curve = regulated Nash (current τ).";
+      } else if (mode === "dynamic") {
+        document.getElementById("np-title").innerHTML = "Dynamic Forest (y = 12): u<sub>i</sub> = ln h<sub>i</sub> + ln((12&minus;H)/N)";
+        document.getElementById("np-ylab").textContent = "Smoothing efficiency (%)";
+        document.getElementById("np-k1").innerHTML = "Today's harvest H<sup>N</sup>:";
+        document.getElementById("np-k2").innerHTML = "Planner harvest H*:";
+        document.getElementById("np-k4").textContent = "Effective return r_eff:";
+        document.getElementById("np-k5").innerHTML = "Full security &theta;*:";
+        document.getElementById("np-v4").textContent = `${cur.rEff.toFixed(1)}%`;
+        document.getElementById("np-v5").textContent = "1.00";
+        document.getElementById("np-note").innerHTML = `At N = ${N}, unowned trees yield effective return <b>${cur.rEff.toFixed(1)}%</b> (PS3 Q6 is N = 2, &theta; = 0 &rArr; &minus;50%).`;
+        document.getElementById("np-foot").textContent = "Curve plots consumption-smoothing efficiency √(c₁c₂)/c* (%). With θ = 0, H^N → 12 as N grows.";
+      } else {
+        document.getElementById("np-title").innerHTML = "Public Good: u<sub>i</sub> = 2 ln(G) &minus; (1 &minus; s)g<sub>i</sub>";
+        document.getElementById("np-ylab").textContent = "Provision vs. Samuelson (%)";
+        document.getElementById("np-k1").innerHTML = "Voluntary G<sup>N</sup>:";
+        document.getElementById("np-k2").innerHTML = "Samuelson G* = 2N:";
+        document.getElementById("np-k4").textContent = "Provision match (%):";
+        document.getElementById("np-k5").innerHTML = "Optimal subsidy s*:";
+        document.getElementById("np-v5").textContent = cur.tauStar.toFixed(2);
+        document.getElementById("np-note").innerHTML = `Without a subsidy, G<sup>N</sup> = 2 regardless of N! A matching subsidy s* = (N&minus;1)/N = <b>${cur.tauStar.toFixed(2)}</b> restores Samuelson G* = ${cur.opt.toFixed(0)}.`;
+        document.getElementById("np-foot").textContent = "Dashed rust curve = pure voluntary provision (s = 0); solid green = with matching subsidy s.";
+      }
+
+      document.getElementById("np-v1").textContent = cur.nash.toFixed(2);
+      document.getElementById("np-v2").textContent = cur.opt.toFixed(2);
+      document.getElementById("np-v3").textContent = `${cur.perN.toFixed(2)} (opt: ${cur.perOpt.toFixed(2)})`;
+      if (mode !== "dynamic") document.getElementById("np-v4").textContent = `${cur.eff.toFixed(1)}%`;
+    }
+
+    document.querySelectorAll("#np-root .np-tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll("#np-root .np-tab").forEach(b => b.classList.remove("np-active"));
+        btn.classList.add("np-active");
+        mode = btn.getAttribute("data-mode");
+        configureControls();
+        update();
+      });
+    });
+
+    document.getElementById("np-opt-btn").addEventListener("click", () => {
+      const N = parseInt(elN.value, 10);
+      const cur = evalMode(mode, N, 0);
+      elTau.value = Math.min(parseFloat(elTau.max), cur.tauStar).toFixed(2);
+      update();
+    });
+
+    [elN, elTau].forEach(el => el.addEventListener("input", update));
+    configureControls();
+    update();
+  })();
+  </script>
+</div>
+```
+
+---
+
+## $N$-Player Games: Substitutes vs. Complements (BH Ch. 4) {.compact}
+
+Not all $N$-player market failures look like the tragedy of the commons. Bowles & Halliday distinguish two strategic structures:
+
+| Feature | **Strategic Substitutes** *(downward-sloping BR)* | **Strategic Complements** *(upward-sloping BR)* |
+|---|---|---|
+| **Incentive** | When others do *more*, your best response is to do *less* | When others do *more*, your best response is to do *more* |
+| **Canonical games** | $N$-player commons (over-extraction), voluntary public goods (free-riding) | $N$-player **Assurance / Tipping** games: **Planting in Palanpur** & **Schelling** (Topic 1), bank runs, tech/climate standards |
+| **Equilibria** | Typically **unique**, Pareto-inefficient Nash | **Multiple Pareto-ranked Nash equilibria** (coordination failure: stuck in bad equilibrium) |
+| **Policy remedy** | Change marginal incentives: **Pigouvian tax/subsidy**, quotas, property rights | Shift expectations & thresholds: **big push**, public standards, deposit insurance, focal points |
+
+::: {.fragment}
+> **Key insight:** A Pigouvian tax fixes a commons dilemma, but a **coordination failure** can sometimes be flipped permanently by a temporary push past the tipping point.
+:::
+
+---
+
+## Governing the Commons: Ostrom & Peer Punishment (BH Ch. 4) {.compact}
+
+In **Week 1**, we saw Elinor Ostrom's rebuttal to Hardin's *"privatize or Leviathan"* binary (clear boundaries, local monitoring, graduated sanctions, low-cost conflict resolution). **Bowles & Halliday (Ch. 4)** formalize *how* community norms alter $N$-player payoffs:
+
+::: {.incremental}
+- **Lab public-goods games (Fehr & Gächter 2000):**
+  - *Without punishment:* $N$-player contributions start near 50% of endowment, then unravel toward **free-riding** as conditional cooperators match defectors.
+  - *With costly peer punishment:* allowing players to pay to sanction free-riders turns the game's incentives around—contributions jump and **stabilize near full cooperation**.
+- **Cross-cultural nuance (Herrmann, Thöni & Gächter 2008):**
+  - Peer punishment works best alongside strong **civic norms / rule of law**; in low-trust settings, *antisocial punishment* (free-riders retaliating against cooperators) can undermine cooperation.
+- **Institutional takeaway:** Markets, states, and communities are **complements**—effective norms still rely on transparent monitoring and credible enforcement.
+:::
+
+---
+
+## Modern Commons Application: AI Model Collapse {.compact}
+
+**Optional Week 13 Reading:** Shumailov et al. (2024, *Nature* 631), *"AI models collapse when trained on recursively generated data."*
+
+![](figs/fig_ai_model_collapse.png){fig-align="center" width="96%"}
+
+::: {.incremental}
+- **Mechanism:** When Generation $g+1$ models train on web text generated by Generation $g$, finite-sample and approximation errors compound—**early collapse** strips rare tail events; **late collapse** shrinks variance toward a narrow, repetitive mode.
+- **Information commons ($PMC < SMC$):** The open web of authentic human text is a shared, depletable stock. Each firm publishing unwatermarked AI content imposes a **negative externality** ($MEC > 0$) on future training corpora.
+- **Enclosure echo:** Firms with pre-2022 web archives or proprietary human platforms gain a private enclosure advantage over open-web newcomers.
+:::
+
+---
+
+## Unifying Summary: Incomplete Contracts Across Settings {.compact}
+
+| Setting | Missing Market / Spillover | Private Nash FOC | Social Optimum FOC | Remedies |
+|---|---|---|---|---|
+| **Negative externality** | Unpriced $MEC$ | $PMB = PMC$ | $SMB = PMC + MEC$ | Pigouvian tax $t^*$, cap-and-trade, merger, Coasean bargaining |
+| **Public good** | Non-rival positive spillover | $MB_i(G) = MC$ | $\sum_{i=1}^N MB_i(G) = MC$ | Tax-financed provision, matching subsidies, voting |
+| **Static commons** | Congestion lowers others' catch | $AP_i = MC$ *(or $e_i^{BR}$)* | $MP_{\text{social}} = MC$ | Effort/catch quotas, landing tax, Ostrom governance |
+| **Dynamic commons** | Unowned stock split $N$ ways | $u'(c_1) = \frac{1}{N}u'(c_2)$ | $u'(c_1) = u'(c_2)$ | Secure property rights, community harvest limits, provenance |
+
+::: {.fragment}
+> **One thread through all four rows:** whenever $PMC \neq SMC$ (or $PMB \neq SMB$), decentralized self-interest fails the First Welfare Theorem—and the right institution depends on **transaction costs, information, and group size $N$**.
+:::
+
+---
+
+## PS3 Roadmap & Handoff to Class 14 {.compact}
+
+- **Problem Set 3 (due Fri Dec 11):**
+  - **Q5 (Rancher & Farmer):** follows Slides 7–9 directly—compute $x^0$, $x^e$, DWL triangle, Ruling A vs. B bargaining table, and check which ruling wins net of legal fees $T = 4$.
+  - **Q6 (Village Forest):** specializes Slides 18–19 to **$N = 2$**—derive $h_1^{BR}(h_2)$, Nash $h^N = y/3$ vs. efficient $y/4$, and the Nash Euler equation $u'(c_{\text{today}}) = \frac{1}{2} u'(c_{\text{tomorrow}})$ ($r_{\text{eff}} = -50\%$).
+
+::: {.fragment}
+- **Next week — Class 14 (Mon Dec 14): Asymmetric Information (`NS 18; BH 5, 10`)**
+  - Today, contracts were missing *between* bystanders ($PMC \neq SMC$ or $PMB \neq SMB$).
+  - Next week, even *inside* a bilateral contract (employer–worker, insurer–client, lender–borrower), **hidden action (moral hazard)** keeps contracts incomplete—and we close with how micro theory frames empirical work + **Final Exam review**.
+:::
