@@ -450,12 +450,13 @@ def make_fig_upf_swf():
     # Points z, t_B, i, t_A with clean non-overlapping positions
     for pt, col, lbl, dx, dy, ha in [
         ((uA_z, uB_z), RUST, "$z$", -0.10, -0.18, "right"),
-        ((uA_tB, uB_tB), NAVY, "$t_B$", -0.16, 0.14, "right"),
+        ((uA_tB, uB_tB), NAVY, "$t_B$", -0.10, -0.18, "right"),
         ((uA_i, uB_i), AMBER, "$i$", 0.14, 0.14, "left"),
-        ((uA_tA, uB_tA), NAVY, "$t_A$", 0.15, -0.14, "left"),
+        ((uA_tA, uB_tA), NAVY, "$t_A$", -0.10, -0.18, "right"),
     ]:
-        ax2.scatter(*pt, s=50, color=col, edgecolor=BG, linewidth=1.0, zorder=7)
-        ax2.text(pt[0] + dx, pt[1] + dy, lbl, color=col, fontsize=9.5, fontweight="bold", ha=ha)
+        ax2.scatter(*pt, s=55, color=col, edgecolor=BG, linewidth=1.1, zorder=7)
+        ax2.text(pt[0] + dx, pt[1] + dy, lbl, color=col, fontsize=10.0, fontweight="bold", ha=ha,
+                 bbox=dict(boxstyle="round,pad=0.08", fc=BG, ec="none", alpha=0.85), zorder=7)
 
     ax2.text(2.14, 2.25, "Bargaining\nset", color="#8a5f14", fontsize=8.0, fontweight="bold", ha="center", va="center")
     ax2.annotate("Core", xy=(2.12, 2.79), xytext=(2.10, 3.32),
