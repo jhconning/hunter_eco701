@@ -908,7 +908,7 @@ def make_fig_gdp_line():
     x_l0 = np.linspace(0.0, Y0 / p, 200)
     y_l0 = Y0 - p * x_l0
     ax.plot(x_l0, y_l0, color=SLATE, ls="--", lw=1.7, zorder=3,
-            label=r"Isovalue at $P_0$: $p_x x + p_y y = Y_0$")
+            label=r"Isovalue at $P$: $p_x x + p_y y = Y_0$")
 
     # GDP-maximizing tangent point A = (6, 8) -> Y*/py = 0.75*6 + 8 = 12.5
     ax_pt, ay_pt = 6.0, 8.0
@@ -918,9 +918,9 @@ def make_fig_gdp_line():
     ax.plot(x_ls, y_ls, color=AMBER, lw=2.3, zorder=5,
             label=r"Max GDP line: $p_x x + p_y y = Y^*$")
 
-    # Points P0 and A
+    # Points P and A
     ax.scatter([p0x], [p0y], color=RUST, edgecolor="white", s=75, lw=1.5, zorder=6)
-    ax.annotate(r"$P_0$", xy=(p0x, p0y), xytext=(p0x + 0.55, p0y + 0.45),
+    ax.annotate(r"$P$", xy=(p0x, p0y), xytext=(p0x + 0.55, p0y + 0.45),
                 fontsize=10.0, fontweight="bold", color=RUST,
                 bbox=dict(boxstyle="round,pad=0.14", fc=BG, ec="none", alpha=0.88))
 

@@ -1093,6 +1093,28 @@ Why does a budget line appear on the PPF? Any production point $(x_P, y_P)$ acts
 
 ---
 
+## Why Profit Maximization Maximizes GDP {.compact}
+
+:::: {.columns}
+::: {.column width="54%"}
+At $P$ on the PPF, the curve is steeper than the price line:
+
+::: {.incremental}
+1. **Inequality at $P$:**
+   $$RPT = \frac{MC_x}{MC_y} > \frac{p_x}{p_y} \quad \Longleftrightarrow \quad \frac{p_y}{MC_y} > \frac{p_x}{MC_x}.$$
+2. **Return per dollar of cost:** $p_i/MC_i$ is revenue per dollar of inputs (equivalently $VMP_{Li}/w$).
+3. **Factor-market arbitrage:** $y$-firms outbid $x$-firms for inputs, cutting $x$ and expanding $y$ along the PPF.
+4. **GDP rises step-by-step:** shifting \$1 of inputs from $x$ to $y$ changes GDP by $\frac{p_y}{MC_y} - \frac{p_x}{MC_x} > 0$, stopping at $A$ where $\frac{p_x}{p_y} = \frac{MC_x}{MC_y}$.
+:::
+:::
+
+::: {.column width="46%"}
+![](figs/fig_gdp_line.png){fig-align="center" width="100%"}
+:::
+::::
+
+---
+
 ## Opening to Trade: Separation and Gains from Trade
 
 Now let the economy trade freely at a world relative price $p_x'/p_y' \neq p_x^*/p_y^*$ (NS Fig. 13.6).
@@ -1665,7 +1687,7 @@ With **two mobile inputs**—capital (or land) and labor—allocated across two 
 
 ---
 
-## The Production Edgeworth Box ($\alpha = 0.75,\; \beta = 0.25$) {.compact}
+## The Production Edgeworth Box {.compact}
 
 :::: {.columns}
 ::: {.column width="45%"}
@@ -1676,6 +1698,7 @@ Every point inside the box $(\bar{L} = 100,\; \bar{K} = 100)$ fully employs both
 - **Inefficient point $Z$:** isoquants cross—moving into the **shaded lens** raises *both* $x$ and $y$.
 - **Contract curve:** locus of tangencies where $RTS_x = RTS_y$ (e.g. $E$).
 - **Common tangent at $E$:** competitive input markets align $RTS_x = w/v = RTS_y$.
+- **Factor intensity:** $x$ is **capital-intensive** ($y$ **labor-intensive**) if $K_x/L_x > K_y/L_y$ at the same $w/v$—the ray from $O_x$ is steeper than from $O_y$, bowing the contract curve *above* the diagonal.
 :::
 :::
 
@@ -2404,7 +2427,7 @@ Even with homogeneous inputs and **constant returns to scale** in both sectors, 
 
 ::: {.incremental}
 - Opening a skill-abundant economy to trade raises $p_x/p_y$: production shifts $E \to A$ (more skill-intensive $x$, less labor-intensive $y$).
-- Inside the production box, $H/L$ **falls in both sectors** $\implies$ real skilled wages $w_H$ **rise** and real non-college wages $w_L$ **fall** (**Stolper–Samuelson Theorem**).
+- Expanding $x$ bids up relative demand and $w_H/w_L$, so both sectors substitute away from $H$ ($H/L$ falls in both); with higher $MP_H$ and lower $MP_L$ in both sectors, real $w_H$ **rises** and real $w_L$ **falls** (**Stolper–Samuelson Theorem**).
 :::
 
 ---
