@@ -391,6 +391,7 @@ def make_fig_upf_swf():
 
     ax1.plot([0, X_TOT], [0, Y_TOT], color=SLATE, lw=1.2, alpha=0.45, zorder=2)
     ax1.plot([x_tB, x_tA], [y_tB, y_tA], color=NAVY, lw=2.8, zorder=4)
+    ax1.text(3.45, 5.85, "Core", color=NAVY, fontsize=8.3, fontweight="bold", ha="right")
     ax1.plot([0, X_TOT, X_TOT, 0, 0], [0, 0, Y_TOT, Y_TOT, 0], color=NAVY, lw=1.1)
 
     for pt, col, lbl, dx, dy, ha in [
@@ -425,6 +426,7 @@ def make_fig_upf_swf():
 
     mask_core = (uA_upf >= uA_z) & (uB_upf >= uB_z)
     ax2.fill_between(uA_upf[mask_core], uB_z, uB_upf[mask_core], color=AMBER, alpha=0.22, zorder=2)
+    ax2.plot(uA_upf[mask_core], uB_upf[mask_core], color=NAVY, lw=3.6, zorder=3.5)
 
     # Participation constraint lines
     ax2.plot([uA_z, uA_z], [uB_z, uB_tB], color=RUST, lw=1.25, ls=":", zorder=3)
@@ -455,7 +457,10 @@ def make_fig_upf_swf():
         ax2.scatter(*pt, s=50, color=col, edgecolor=BG, linewidth=1.0, zorder=7)
         ax2.text(pt[0] + dx, pt[1] + dy, lbl, color=col, fontsize=9.5, fontweight="bold", ha=ha)
 
-    ax2.text(2.14, 2.25, "Bargaining\nset (Core)", color="#8a5f14", fontsize=8.0, fontweight="bold", ha="center", va="center")
+    ax2.text(2.14, 2.25, "Bargaining\nset", color="#8a5f14", fontsize=8.0, fontweight="bold", ha="center", va="center")
+    ax2.annotate("Core", xy=(2.12, 2.79), xytext=(2.10, 3.32),
+                 color=NAVY, fontsize=8.3, fontweight="bold", ha="center",
+                 arrowprops=dict(arrowstyle="->", color=NAVY, lw=1.1), zorder=7)
     ax2.text(uA_z, 0.15, "$u_A^z$", color=RUST, fontsize=8.8, ha="center")
     ax2.text(0.14, uB_z, "$u_B^z$", color=RUST, fontsize=8.8, va="center")
 
