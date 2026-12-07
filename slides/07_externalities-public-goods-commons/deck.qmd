@@ -18,7 +18,7 @@ format:
 
 ## Market Failures: when prices miss the social cost/benefit
 
-The **First Welfare Theorem** showed that competitive equilibrium is Pareto efficient (under right conditions). Today we ask: **what happens when conditions violated and market prices fail to deliver efficient outcomes**
+The **First Welfare Theorem** showed that competitive equilibrium is Pareto efficient (under the right conditions). Today we ask: **what happens when those conditions are violated and market prices fail to deliver efficient outcomes?**
 
 - **Four linked settings, one analytical lens:**
   1. **Externalities & Pigou:** when private marginal cost ($PMC$) diverges from social marginal cost ($SMC$), or $PMB \neq SMB$.
@@ -533,6 +533,7 @@ Now write the same logic for a general two-firm production externality: upstream
    $$-c_x^S(s^e, x^e) = c_x^F(f^e, x^e) \quad \Longleftrightarrow \quad \text{Marginal Abatement Cost} = MEC.$$
 3. **Pigouvian tax $t^*$:** tax $S$ at $t^* = c_x^F(f^e, x^e)$ per unit of $x$. Then $S$ maximizes $p_s s - c^S(s, x) - t^* x$, restoring $-c_x^S = t^* = c_x^F$.
 4. **Tradable permits (cap-and-trade):** cap total pollution at $\bar{x} = x^e$; market permit price clears at $q^* = t^*$.
+   - *Distribution matters (BH):* Pigouvian taxes and **auctioned** permits transfer scarcity rents to the public; **grandfathered** permits hand them as windfalls to incumbents—same efficiency $x^e$, opposite distribution.
 :::
 
 ::: {.fragment}
@@ -541,7 +542,7 @@ Now write the same logic for a general two-firm production externality: upstream
 
 ---
 
-## Coase & the Emergence of a Land Market {.compact}
+## Optional: Coase & the Emergence of a Land Market {.compact}
 
 Two farmers share total land $\bar{T} = 10$ with clearing cost $c$ and concave production $F(T) = \sqrt{T}$ *(from Conning's land-tenure model)*:
 
@@ -576,6 +577,22 @@ Because a **public good** $G$ is **non-rival**, one unit produced is consumed si
 
 ---
 
+## Deriving the Samuelson Condition via a Lagrangian {.compact}
+
+Why does efficiency require summing $MRS_i$ vertically? Choose private consumptions $(x_1, x_2)$ and shared public good $G$ on a PPF $x_1 + x_2 + c(G) = \bar{X}$ (where $MRT = c'(G)$):
+
+$$\max_{x_1,\, x_2,\, G}\; u_1(x_1, G) \quad \text{s.t.} \quad u_2(x_2, G) = \bar{u}_2, \qquad x_1 + x_2 + c(G) = \bar{X}.$$
+
+::: {.incremental}
+1. **Lagrangian:** $\mathcal{L} = u_1(x_1, G) + \mu\bigl(u_2(x_2, G) - \bar{u}_2\bigr) + \lambda\bigl(\bar{X} - x_1 - x_2 - c(G)\bigr)$.
+2. **Private-good FOCs:** $\dfrac{\partial u_1}{\partial x_1} = \lambda$ and $\mu\,\dfrac{\partial u_2}{\partial x_2} = \lambda$.
+3. **Public-good FOC** ($G$ enters *both* utilities!): $\dfrac{\partial u_1}{\partial G} + \mu\,\dfrac{\partial u_2}{\partial G} = \lambda\,c'(G)$.
+4. **Divide by $\lambda$** (substituting $\mu/\lambda = 1/(\partial u_2/\partial x_2)$):
+   $$\underbrace{\frac{\partial u_1/\partial G}{\partial u_1/\partial x_1}}_{MRS_1} + \underbrace{\frac{\partial u_2/\partial G}{\partial u_2/\partial x_2}}_{MRS_2} = c'(G) = MRT \quad \Longrightarrow \quad \sum_{i=1}^N MRS_i = MRT.$$
+:::
+
+---
+
 ## Voluntary Provision as an $N$-Player Game {.compact}
 
 Suppose $N$ identical citizens each voluntarily contribute $g_i \ge 0$ to a public good $G = \sum_{j=1}^N g_j$ with unit cost $1$ and quasi-linear payoff:
@@ -592,14 +609,14 @@ $$u_i(g_i, g_{-i}) = \alpha \ln\!\left(g_i + G_{-i}\right) - g_i, \qquad G_{-i} 
 
 ---
 
-## Can Prices or Voting Fix Public Goods? (NS 19) {.compact}
+## Optional: Can Prices or Voting Fix Public Goods? (NS 19) {.compact}
 
 :::: {.columns}
 ::: {.column width="50%"}
 ### Lindahl Equilibrium (Personalized Prices)
 - Charge each citizen $i$ a personalized tax share $p_i = MRS_i(G^*)$ so $\sum_i p_i = MC$.
 - At those prices, every citizen unanimously demands the **same** efficient quantity $G^*$.
-- **Why it fails in practice:** **preference revelation**. Since $p_i$ rises with your reported valuation, every citizen has a dominant incentive to understate $MRS_i$ and free-ride on others' payments.
+- **Why it fails in practice:** **preference revelation**. Since $p_i$ rises with your reported valuation, every citizen has a dominant incentive to understate $MRS_i$ and free-ride. *(Mechanism design—e.g., Clarke–Groves / VCG taxes—can elicit truth-telling, at the cost of budget imbalance.)*
 :::
 
 ::: {.column width="50%"}
@@ -1018,17 +1035,16 @@ Not all $N$-player market failures look like the tragedy of the commons. Bowles 
 In **Week 1**, we saw Elinor Ostrom's rebuttal to Hardin's *"privatize or Leviathan"* binary (clear boundaries, local monitoring, graduated sanctions, low-cost conflict resolution). **Bowles & Halliday (Ch. 4)** formalize *how* community norms alter $N$-player payoffs:
 
 ::: {.incremental}
+- **Formal mechanism:** adding a peer sanction $-\sigma \max(0, \bar{g} - g_i)$ for falling below the group norm $\bar{g}$ raises the private marginal return to contributing by $+\sigma$—turning cooperation into a **self-enforcing Nash equilibrium** (paralleling Week 1's tort-liability game).
 - **Lab public-goods games (Fehr & Gächter 2000):**
   - *Without punishment:* $N$-player contributions start near 50% of endowment, then unravel toward **free-riding** as conditional cooperators match defectors.
-  - *With costly peer punishment:* allowing players to pay to sanction free-riders turns the game's incentives around—contributions jump and **stabilize near full cooperation**.
-- **Cross-cultural nuance (Herrmann, Thöni & Gächter 2008):**
-  - Peer punishment works best alongside strong **civic norms / rule of law**; in low-trust settings, *antisocial punishment* (free-riders retaliating against cooperators) can undermine cooperation.
-- **Institutional takeaway:** Markets, states, and communities are **complements**—effective norms still rely on transparent monitoring and credible enforcement.
+  - *With costly peer punishment:* allowing players to pay to sanction free-riders makes contributions jump and **stabilize near full cooperation**.
+- **Cross-cultural nuance (Herrmann, Thöni & Gächter 2008):** peer punishment works best alongside strong **civic norms / rule of law**; in low-trust settings, *antisocial punishment* (free-riders retaliating against cooperators) can undermine cooperation.
 :::
 
 ---
 
-## Modern Commons Application: AI Model Collapse {.compact}
+## Optional: Modern Commons — AI Model Collapse {.compact}
 
 **Optional Week 13 Reading:** Shumailov et al. (2024, *Nature* 631), *"AI models collapse when trained on recursively generated data."*
 

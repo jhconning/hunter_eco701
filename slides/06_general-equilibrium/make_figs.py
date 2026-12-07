@@ -1067,6 +1067,97 @@ def make_fig_prod_box_vanilla():
     print(f"Saved {out_path}")
 
 
+# ===========================================================================
+# FIGURE 11: Second Welfare Theorem (Single-Panel Edgeworth Box E -> E' -> W')
+# ===========================================================================
+def make_fig_second_welfare():
+    fig, ax1 = plt.subplots(figsize=(6.2, 5.1))
+    fig.subplots_adjust(left=0.11, right=0.92, bottom=0.12, top=0.89)
+
+    X, Y = 10.0, 10.0
+    ax1.set_xlim(0, X)
+    ax1.set_ylim(0, Y)
+    for sp in ["top", "right", "left", "bottom"]:
+        ax1.spines[sp].set_color(NAVY)
+        ax1.spines[sp].set_linewidth(1.1)
+
+    # Contract curve (diagonal y = x for symmetric Cobb-Douglas)
+    ax1.plot([0, X], [0, Y], color=SLATE, lw=1.5, ls="--", alpha=0.65, zorder=1)
+    ax1.text(8.15, 8.75, "Contract\ncurve", fontsize=8.8, color=SLATE, ha="center", style="italic")
+
+    # Initial unequal endowment E = (1.5, 3.5) -> equilibrium W = (2.5, 2.5) at p* = 1
+    xE, yE = 1.5, 3.5
+    xW, yW = 2.5, 2.5
+    ax1.plot([0, 5.0], [5.0, 0], color=SLATE, lw=1.3, ls=":", alpha=0.75, zorder=2)
+
+    # Target efficient allocation W' = (5.5, 5.5) -> separating line x + y = 11
+    xWp, yWp = 5.5, 5.5
+    xEp, yEp = 7.5, 3.5  # Pure lump-sum transfer of +6 good x from B to A
+    ax1.plot([1.0, 10.0], [10.0, 1.0], color=AMBER, lw=2.3, zorder=3)
+
+    # Convex ICs through W' = (5.5, 5.5): x*y = 30.25 (A) and (10-x)*(10-y) = 20.25 (B)
+    xg = np.linspace(0.2, 9.8, 400)
+    yA_wp = (xWp * yWp) / xg
+    mA = (yA_wp >= 0) & (yA_wp <= Y)
+    ax1.plot(xg[mA], yA_wp[mA], color=NAVY, lw=2.2, zorder=4)
+
+    yB_wp = Y - ((X - xWp) * (Y - yWp)) / (X - xg)
+    mB = (yB_wp >= 0) & (yB_wp <= Y)
+    ax1.plot(xg[mB], yB_wp[mB], color=GREEN, lw=2.2, zorder=4)
+
+    # Subtle IC_A through W = (2.5, 2.5)
+    yA_w = (xW * yW) / xg
+    mAw = (yA_w >= 0) & (yA_w <= Y)
+    ax1.plot(xg[mAw], yA_w[mAw], color=NAVY, lw=1.1, ls=":", alpha=0.55, zorder=2)
+
+    # Step 1: Lump-sum transfer arrow E -> E'
+    ax1.annotate(
+        "", xy=(xEp - 0.18, yEp), xytext=(xE + 0.18, yE),
+        arrowprops=dict(arrowstyle="-|>", color=RUST, lw=2.2, mutation_scale=14),
+        zorder=5
+    )
+    ax1.text(4.5, 3.05, "1. Lump-sum transfer", fontsize=9.2, fontweight="bold",
+             color=RUST, ha="center", va="top",
+             bbox=dict(boxstyle="round,pad=0.16", fc=BG, ec="none", alpha=0.88))
+
+    # Step 2: Competitive trade arrow E' -> W' along separating budget line
+    ax1.annotate(
+        "", xy=(xWp + 0.16, yWp - 0.16), xytext=(xEp - 0.16, yEp + 0.16),
+        arrowprops=dict(arrowstyle="-|>", color=AMBER, lw=2.2, mutation_scale=14),
+        zorder=5
+    )
+    ax1.text(7.05, 4.90, "2. Trade\nat $p'^*$", fontsize=9.0, fontweight="bold",
+             color=AMBER, ha="left", va="center")
+
+    # Points
+    ax1.scatter([xE], [yE], color=SLATE, s=55, zorder=6, edgecolor="white", lw=1.0)
+    ax1.scatter([xW], [yW], color=SLATE, s=50, zorder=6, edgecolor="white", lw=1.0)
+    ax1.scatter([xEp], [yEp], color=RUST, s=62, zorder=6, edgecolor="white", lw=1.1)
+    ax1.scatter([xWp], [yWp], color=GREEN, s=72, zorder=7, edgecolor="white", lw=1.2)
+
+    ax1.text(xE - 0.25, yE + 0.35, r"$E$", fontsize=11.0, fontweight="bold", color=SLATE, ha="right")
+    ax1.text(xW - 0.25, yW - 0.55, r"$W$", fontsize=10.5, fontweight="bold", color=SLATE, ha="right")
+    ax1.text(xEp + 0.25, yEp - 0.45, r"$E'$", fontsize=11.0, fontweight="bold", color=RUST, ha="left")
+    ax1.text(xWp + 0.22, yWp + 0.45, r"$W'$", fontsize=11.5, fontweight="bold", color=GREEN, ha="left")
+
+    ax1.text(2.9, 9.2, r"$U_A'$", fontsize=9.8, fontweight="bold", color=NAVY)
+    ax1.text(0.55, 7.2, r"$U_B'$", fontsize=9.8, fontweight="bold", color=GREEN)
+    ax1.text(-0.35, -0.75, r"$O_A$", fontsize=10.2, fontweight="bold", color=NAVY, ha="right")
+    ax1.text(X + 0.22, Y + 0.12, r"$O_B$", fontsize=10.2, fontweight="bold", color=GREEN, ha="left")
+
+    ax1.set_xticks([0, 5, 10])
+    ax1.set_yticks([0, 5, 10])
+    ax1.set_xlabel(r"Ana's $x_A \rightarrow$", fontsize=10.5)
+    ax1.set_ylabel(r"Ana's $y_A \uparrow$", fontsize=10.5)
+    ax1.set_title(r"Second Welfare Theorem: Transfer $E \to E'$ Supports $W'$", pad=14)
+    ax1.grid(True, color=GRID, lw=0.6, zorder=0)
+
+    out_path = os.path.join(OUT_DIR, "fig_second_welfare.png")
+    fig.savefig(out_path, bbox_inches="tight", pad_inches=0.14)
+    plt.close(fig)
+    print(f"Saved {out_path}")
+
+
 if __name__ == "__main__":
     make_fig_stolper_samuelson()
     make_fig_ana_ben_box()
@@ -1078,4 +1169,5 @@ if __name__ == "__main__":
     make_fig_prod_box_vanilla()
     make_fig_upf_swf()
     make_fig_nested_ppf_box()
-    print("All 10 figures generated successfully.")
+    make_fig_second_welfare()
+    print("All 11 figures generated successfully.")

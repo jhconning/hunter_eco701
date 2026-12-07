@@ -3647,12 +3647,12 @@ Under competitive price-taking (NS Ch. 13; BH Ch. 14.2–14.3), both agents face
 With $n$ goods and $m$ price-taking agents (NS Ch. 13), each agent $i$ maximizes $u_i(x_i)$ subject to $p \cdot x_i = p \cdot \bar{x}_i$.
 
 ::: {.incremental}
-- **Homogeneity of degree 0:** $x_i(tp, tp\cdot\bar{x}_i) = x_i(p, p\cdot\bar{x}_i)$ for $t > 0$. Only relative prices matter; normalize onto the simplex ($\sum_k p_k = 1$).
+- **Only relative prices matter:** demand $x_i(p, p\cdot\bar{x}_i)$ is homogeneous of degree 0 in $p$; normalize onto the price simplex ($\sum_k p_k = 1$).
 - **Aggregate excess demand:** $z(p) = \sum_{i=1}^m \bigl(x_i(p) - \bar{x}_i\bigr)$.
 - **Walras' Law:** summing all $m$ budget constraints holds as an identity for **any** price vector $p$:
-  $$p \cdot z(p) = \sum_{k=1}^n p_k z_k(p) \equiv 0.$$
-  *Consequence:* if $n-1$ markets clear, the $n$-th market clears automatically.
-- **Existence (Arrow–Debreu):** a continuous price-adjustment map $p' = f(p)$ on the compact simplex has a fixed point $p^* = f(p^*)$ by **Brouwer's Fixed Point Theorem**, giving $z(p^*) = 0$.
+  $$p \cdot z(p) = \sum_{k=1}^n p_k z_k(p) \equiv 0 \implies \text{if } n-1 \text{ markets clear, the } n\text{-th clears automatically.}$$
+  *(PS3 Q2.2(c): once Ana's borrowing equals Ben's lending at date 1, date-2 consumption clears automatically!)*
+- **Existence (Arrow–Debreu):** a continuous price-adjustment map on the compact simplex has a fixed point $p^*$ (**Brouwer's Theorem**), giving $z(p^*) = 0$.
 :::
 
 ---
@@ -3664,14 +3664,14 @@ With $n$ goods and $m$ price-taking agents (NS Ch. 13), each agent $i$ maximizes
 If preferences are locally nonsatiated, every Walrasian equilibrium allocation $(x_1^*, \dots, x_m^*)$ is **Pareto efficient**.
 :::
 
+*Graphical intuition:* at $W$ in the Edgeworth Box, the two upper contour sets lie on **opposite sides** of the budget line, so the Pareto lens is empty.
+
 **Proof by contradiction (NS Ch. 13):** Suppose a feasible allocation $(x_1', \dots, x_m')$ Pareto-dominates $(x_1^*, \dots, x_m^*)$.
 
 ::: {.incremental}
-1. For any agent $i$ strictly better off ($x_i' \succ_i x_i^*$), $x_i'$ must have been unaffordable at $p^*$: $p^* \cdot x_i' > p^* \cdot x_i^*$.
-2. For all other agents $k$ at least as well off ($x_k' \succeq_k x_k^*$), local nonsatiation implies $p^* \cdot x_k' \ge p^* \cdot x_k^*$.
-3. Summing over all $m$ agents gives:
-   $$p^* \cdot \sum_{i=1}^m x_i' \;>\; p^* \cdot \sum_{i=1}^m x_i^* \;=\; p^* \cdot \sum_{i=1}^m \bar{x}_i.$$
-4. But feasibility requires $\sum_i x_i' = \sum_i \bar{x}_i$, so $p^* \cdot \sum_i x_i' = p^* \cdot \sum_i \bar{x}_i$. **Contradiction.** $\blacksquare$
+1. Any agent $i$ strictly better off ($x_i' \succ_i x_i^*$) could not have afforded $x_i'$ at $p^*$: $p^* \cdot x_i' > p^* \cdot x_i^*$.
+2. All other agents $k$ ($x_k' \succeq_k x_k^*$) satisfy $p^* \cdot x_k' \ge p^* \cdot x_k^*$ by local nonsatiation.
+3. Summing over all $m$ agents gives $p^* \cdot \sum_i x_i' > p^* \cdot \sum_i x_i^* = p^* \cdot \sum_i \bar{x}_i$ — contradicting feasibility ($\sum_i x_i' = \sum_i \bar{x}_i$). $\blacksquare$
 :::
 
 ---
@@ -3683,61 +3683,76 @@ Bowles & Halliday (Eq. 14.6) split the First Welfare Theorem into two distinct r
 $$MRS = \underbrace{\frac{u_x}{u_y} = \frac{p_x}{p_y} = \frac{c_x^P}{c_y^P}}_{\text{Perfect competition}} = \underbrace{\frac{c_x^S}{c_y^S}}_{\text{Complete contracts}} = MSRT.$$
 
 ::: {.incremental}
-- **Perfect competition (price-taking):** aligns private marginal valuations with private marginal costs. Fails under **market power** (as we saw with the ICC price-setter).
-- **Complete contracts (no missing markets):** aligns private marginal costs $c^P$ with social marginal costs $c^S$. Fails under **externalities, public goods, commons, and asymmetric information** (Classes 13–14).
+- **Perfect competition (price-taking):** aligns private marginal valuations with private marginal costs ($p = PMC$). Fails under **market power** (our ICC price-setter).
+- **Complete contracts (no missing markets):** aligns private marginal costs ($PMC = c^P$) with social marginal costs ($SMC = c^S$). Fails under **externalities, public goods, commons, and asymmetric information** (Classes 13–14).
 - **Hayek (1945) insight (Week 1 callback):** when prices are right, they aggregate dispersed private knowledge—each agent needs only their own preferences/costs and the price vector.
 :::
 
 ---
 
-## Distributional Neutrality & the Second Welfare Theorem {.compact}
+## The Second Welfare Theorem: Geometry {.compact}
 
-In competitive exchange, every agent stays on their budget line: $p^* \cdot x_i^* = p^* \cdot \bar{x}_i$.
-
-- **Distributional neutrality (BH 14.7):** competitive exchange raises utility for both sides, but **preserves the initial distribution of wealth** (valued at $p^*$). Markets do not fix an unjust starting point.
-
-::: {.fragment}
+:::: {.columns}
+::: {.column width="48%"}
 ::: {.callout-note}
 ## Second Fundamental Theorem of Welfare Economics
-If preferences and production sets are **convex** and contracts are complete, **any** Pareto-efficient allocation can be supported as a Walrasian equilibrium after suitable **lump-sum transfers** of initial endowments.
-:::
+With well-behaved (convex) preferences and complete contracts, **any** Pareto-efficient allocation $W'$ can be supported as a Walrasian equilibrium after suitable **lump-sum transfers** of initial endowments ($E \to E'$).
 :::
 
 ::: {.incremental}
-- **Policy division of labor:** lump-sum endowment redistribution handles equity; competitive prices handle efficiency.
-- **Amartya Sen:** the Second Welfare Theorem *"belongs to the revolutionists' handbook"*—it points toward redistributing assets rather than distorting prices.
+1. Start at unequal endowment $E \to$ competitive equilibrium $W$ is efficient, but unequal.
+2. Pick a more equitable target $W'$ on the contract curve and draw its tangent price line (slope $-p'^*$).
+3. **Lump-sum transfer ($E \to E'$):** move endowments onto that line, then let markets trade $E' \to W'$ at $p'^*$.
+:::
+:::
+
+::: {.column width="52%"}
+![](figs/fig_second_welfare.png){fig-align="center" width="96%"}
+:::
+::::
+
+---
+
+## Distributional Neutrality & the Policy Division of Labor {.compact}
+
+In competitive exchange, every agent stays on their budget line: $p^* \cdot x_i^* = p^* \cdot \bar{x}_i$.
+
+::: {.incremental}
+- **Distributional neutrality (BH 14.7):** competitive trade raises utility for both sides, but **preserves the initial distribution of wealth** (valued at $p^*$). Markets do not fix an unjust starting point.
+- **Policy division of labor:** use **lump-sum endowment transfers** ($E \to E'$) for equity, then let **competitive prices** handle efficiency.
+- **PS3 Q3.2 in action:** shifting 10 units of date-1 income between Ana and Ben moves their equilibrium along the contract curve (leaving $r^*$ unchanged under homothetic preferences) while preserving Pareto efficiency.
+- **Amartya Sen:** the Second Welfare Theorem *"belongs to the revolutionists' handbook"*—it points toward redistributing **assets**, not distorting **prices**.
 :::
 
 ---
 
 ## Endowments vs. Price Controls in Economic History {.compact}
 
-Real-world agrarian reforms illustrate the Second Welfare Theorem—and its political limits (BH Ch. 14.8):
+Real-world agrarian reforms map directly onto our Edgeworth Box (BH Ch. 14.8):
 
 ::: {.incremental}
-- **Redistributing endowments (wealth):**
-  - Post-WWII land reforms in **South Korea and Taiwan** transferred land ownership directly to tenant farmers, then let product markets operate.
-  - Post-apartheid South African land-restitution debates followed the same logic.
-- **Intervening in prices:**
-  - **West Bengal's Operation Barga** capped crop-share rents paid by tenants—politically easier than land redistribution, though price controls risk non-clearing or effort distortions.
+- **Redistributing endowments ($E \to E'$, prices clear):**
+  - Post-WWII land reforms in **South Korea and Taiwan** transferred land ownership directly to tenant farmers, then let product markets clear with no DWL lens.
+  - Historical **enclosures** were endowment redistributions in reverse—moving common-property fallbacks into private hands.
+- **Intervening in prices (fixing $p \neq p^*$):**
+  - **West Bengal's Operation Barga** capped crop-share rents paid by tenants—politically easier than land redistribution, though non-clearing prices leave a **DWL lens** (just like our *Auctioneer* widget!).
 - **Why lump-sum transfers are rare in practice:**
-  - True lump-sum taxes depend on unobservable endowments (ability), not observable choices (income); taxing income creates distortionary incentives.
-  - Historical **enclosures** were endowment redistributions in reverse—shifting common-property fallbacks into private hands.
+  - True lump-sum taxes depend on **unobservable endowments** (e.g., ability), not observable choices (income); taxing income creates incentive distortions—previewing **Class 14 (Asymmetric Information)**.
 :::
 
 ---
 
-## Two Caveats: Uniqueness (SMD) and Path Dependence {.compact}
+## Optional: Uniqueness (SMD) and Path Dependence {.compact}
 
-Textbook GE diagrams often make equilibrium look unique and history-free. Modern theory qualifies both claims:
+Textbook GE diagrams make equilibrium look unique and history-free. Modern theory qualifies both claims:
 
 ::: {.incremental}
 1. **Uniqueness is not generic (Sonnenschein–Mantel–Debreu):**
    - Aggregate excess demand $z(p)$ inherits only continuity, homogeneity of degree 0, and Walras' Law from individual utility maximization.
-   - Almost *any* function with those properties can be an economy's excess demand—so **multiple equilibria** are entirely possible without extra structure (such as gross substitutes).
-2. **Getting to equilibrium without an Auctioneer (Foley 1994; BH 14.10–14.11):**
+   - Almost *any* function with those properties can be an economy's excess demand—so **multiple equilibria** are possible without extra structure (such as gross substitutes).
+2. **Trade without an Auctioneer (Foley 1994; BH 14.10–14.11):**
    - Walras's fictional Auctioneer forbids trade at disequilibrium prices.
-   - If real traders instead meet bilaterally and execute mutually beneficial trades at disequilibrium prices, trade still converges to the **Pareto-efficient curve**—*but* the final point is **path-dependent** (closing Topic 1's Schelling loop) and breaks **distributional neutrality**, generating wealth inequality even among identical traders.
+   - If real traders execute mutually beneficial bilateral trades at disequilibrium prices, trade still reaches the **contract curve**—*but* the final point is **path-dependent** (closing Topic 1's Schelling loop) and breaks **distributional neutrality**, generating wealth inequality even among identical traders.
 :::
 
 ---
@@ -3765,13 +3780,25 @@ Overall Pareto efficiency requires **all three margins**:
 
 ---
 
-## Closing the Circular Flow: Production, Taxes, and Next Week
+## Closing the Circular Flow: Production, Taxes, and Next Week {.compact}
 
-Adding $r$ profit-maximizing firms (netput vectors $y_j$) and household ownership shares $s_i$ ($\sum_i s_i = 1$) closes the general equilibrium system (NS Ch. 13):
+Adding profit-maximizing firms (netput vectors $y_j$) and household ownership shares $s_i$ ($\sum_i s_i = 1$) closes the general equilibrium system (NS Ch. 13):
 
 - **Household budget:** $p \cdot x_i = p \cdot \bar{x}_i + s_i \sum_j p \cdot y_j$.
 - **Walras' Law with production:** $p \cdot x(p) = p \cdot y(p) + p \cdot \bar{x}$.
-- **General equilibrium tax incidence (NS Ex. 13.5):** an ad valorem tax on good $x$ drives a wedge $MRS \neq RPT$, shifts output toward $y$, lowers factor returns, reduces labor supply, and depends on how tax revenue is rebated.
-- **Handoff to Class 13 (Externalities, Commons, and Coase):**
-  - When contracts are incomplete ($c^P \neq c^S$), the First Welfare Theorem fails.
-  - Can private **Coasean bargaining** fix it? Yes if bargaining is costless—*unless* transaction costs, free-riding, or **credit constraints** (BH 14.14) block the deal.
+- **GE tax incidence (NS Ex. 13.5):** an ad valorem tax on good $x$ drives a wedge $MRS \neq RPT$, shifting output, factor returns, and labor supply—and incidence depends on how revenue is rebated.
+- **Handoff to Class 13 (Topic 7: Externalities, Public Goods & the Commons):**
+  - When contracts are incomplete ($PMC \neq SMC$), the First Welfare Theorem fails.
+  - Can private **Coasean bargaining** fix it? Yes if bargaining is costless—*unless* transaction costs, free-riding, wealth effects, or **credit constraints** (BH 14.14) block the deal.
+
+---
+
+## Module Takeaways: Five Big Ideas from General Equilibrium {.compact}
+
+::: {.incremental}
+1. **Prices link every market and move factor incomes:** Output prices, factor prices ($w, v, r$), and incomes are all endogenous. Trade creates aggregate gains (*exchange + specialization*), **but** shifts relative factor returns (**Stolper–Samuelson / Specific Factors**).
+2. **Efficiency is a three-margin condition:** Production ($RTS_x = RTS_y$), Exchange ($MRS^A = MRS^B$), and Product Mix ($MRS = p_x^*/p_y^* = RPT = MC_x/MC_y$).
+3. **Institutions and power govern *both* distribution and waste:** Price-taking ($W$) and TIOLI bargaining ($T_A$) both reach the contract curve; **monopoly price-setting** ($M$ on the ICC) creates **deadweight loss** ($MRS^A \neq MRS^B$).
+4. **The First Welfare Theorem is conditional (BH Eq. 14.6):** Competitive equilibrium is efficient only when *both* price-taking ($p = PMC$) and complete contracts ($PMC = SMC$) hold—otherwise we enter market failure (Topics 7–8).
+5. **Endowments vs. prices (Second Welfare Theorem):** Competitive markets preserve initial wealth (**distributional neutrality**). Lump-sum transfers ($E \to E'$) separate equity from efficiency in theory—but because true lump-sum taxes on unobservable endowments are rare, real policy faces an **equity–efficiency trade-off**.
+:::
