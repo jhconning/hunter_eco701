@@ -273,8 +273,8 @@ If property rights are clearly defined and **transaction costs are zero**, priva
 
   <div id="cs-right">
     <svg id="cs-svg" viewBox="0 0 640 430" style="width:100%; max-height:465px; background:#ffffff; border:1px solid #e5e9f0; border-radius:8px;">
-      <!-- Top chart: Marginal profit vs Marginal damage -->
-      <text x="320" y="22" font-size="13.5" font-weight="700" fill="#24325c" text-anchor="middle">Marginal Profit &Pi;'R(x) = 4 &minus; x vs. MEC (&minus;&Pi;'W(x) = 2dx)</text>
+      <!-- Top chart: Standard externality view (SMB = 4, PMC = x, SMC = (1 + 2d)x) -->
+      <text x="320" y="22" font-size="13.2" font-weight="700" fill="#24325c" text-anchor="middle">Private vs. Social Marginal Cost: SMB = 4, PMC = x, SMC = (1 + 2d)x</text>
       <g id="cs-grid"></g>
       <line x1="65" y1="255" x2="590" y2="255" stroke="#24325c" stroke-width="1.6"/>
       <line x1="65" y1="40" x2="65" y2="255" stroke="#24325c" stroke-width="1.6"/>
@@ -282,16 +282,19 @@ If property rights are clearly defined and **transaction costs are zero**, priva
       <text x="22" y="150" font-size="11.5" font-weight="600" fill="#24325c" text-anchor="middle" transform="rotate(-90 22 150)">$ per head</text>
 
       <polygon id="cs-dwl" fill="#a04434" fill-opacity="0.18"/>
-      <line id="cs-mp" stroke="#24325c" stroke-width="2.4"/>
-      <line id="cs-md" stroke="#a04434" stroke-width="2.4"/>
+      <line id="cs-smb" stroke="#24325c" stroke-width="2.4"/>
+      <line id="cs-pmc" stroke="#5a6578" stroke-width="2.1"/>
+      <line id="cs-smc" stroke="#a04434" stroke-width="2.4"/>
       <line id="cs-drop-e" stroke="#2d6a4f" stroke-width="1.3" stroke-dasharray="4,3"/>
       <line id="cs-drop-act" stroke="#b8842a" stroke-width="2" stroke-dasharray="5,3"/>
       <circle id="cs-pt-e" r="6" fill="#2d6a4f" stroke="#fff" stroke-width="1.5"/>
       <circle id="cs-pt-act" r="6.5" fill="#b8842a" stroke="#fff" stroke-width="1.5"/>
       <text id="cs-lbl-e" font-size="11.5" font-weight="700" fill="#2d6a4f"></text>
       <text id="cs-lbl-act" font-size="11.5" font-weight="700" fill="#b8842a"></text>
-      <text x="145" y="90" font-size="11" font-weight="700" fill="#24325c">&Pi;'R(x)</text>
-      <text id="cs-lbl-md" x="515" y="75" font-size="11" font-weight="700" fill="#a04434">&minus;&Pi;'W(x)</text>
+      <text id="cs-lbl-dwl" font-size="11" font-weight="700" text-anchor="middle"></text>
+      <text x="74" y="162" font-size="10.8" font-weight="700" fill="#24325c">SMB = PMB = 4</text>
+      <text x="582" y="138" font-size="10.8" font-weight="700" fill="#5a6578" text-anchor="end">PMC = x</text>
+      <text id="cs-lbl-smc" x="450" y="58" font-size="10.8" font-weight="700" fill="#a04434">SMC = PMC + MEC</text>
 
       <!-- Bottom bar: Surplus / Distribution comparison -->
       <line x1="40" y1="312" x2="600" y2="312" stroke="#e5e9f0" stroke-width="1.2"/>
@@ -312,7 +315,7 @@ If property rights are clearly defined and **transaction costs are zero**, priva
     const ns = "http://www.w3.org/2000/svg";
     let ruling = "A"; // A = Farmer bans (x0=0), B = Rancher grazes (x0=4)
 
-    const xMin = 0, xMax = 5, yMin = 0, yMax = 6;
+    const xMin = 0, xMax = 5, yMin = 0, yMax = 10;
     const gx0 = 65, gx1 = 590, gy0 = 255, gy1 = 40;
     const sx = x => gx0 + ((x - xMin) / (xMax - xMin)) * (gx1 - gx0);
     const sy = y => gy0 - ((y - yMin) / (yMax - yMin)) * (gy0 - gy1);
@@ -330,7 +333,7 @@ If property rights are clearly defined and **transaction costs are zero**, priva
       t.setAttribute("text-anchor", "middle"); t.textContent = x;
       grid.appendChild(t);
     }
-    for (let y = 0; y <= 6; y += 2) {
+    for (let y = 0; y <= 10; y += 2) {
       const l = document.createElementNS(ns, "line");
       l.setAttribute("x1", gx0); l.setAttribute("y1", sy(y));
       l.setAttribute("x2", gx1); l.setAttribute("y2", sy(y));
@@ -398,51 +401,76 @@ If property rights are clearly defined and **transaction costs are zero**, priva
       }
       const jFin = rFin + wFin;
 
-      // Update curves
-      const mp = document.getElementById("cs-mp");
-      mp.setAttribute("x1", sx(0)); mp.setAttribute("y1", sy(4));
-      mp.setAttribute("x2", sx(4)); mp.setAttribute("y2", sy(0));
+      // Update curves: SMB = 4, PMC = x, SMC = (1 + 2d)x
+      const smb = document.getElementById("cs-smb");
+      smb.setAttribute("x1", sx(0)); smb.setAttribute("y1", sy(4));
+      smb.setAttribute("x2", sx(5)); smb.setAttribute("y2", sy(4));
 
-      const xMdEnd = Math.min(5, yMax / (2 * d));
-      const md = document.getElementById("cs-md");
-      md.setAttribute("x1", sx(0)); md.setAttribute("y1", sy(0));
-      md.setAttribute("x2", sx(xMdEnd)); md.setAttribute("y2", sy(2 * d * xMdEnd));
+      const pmc = document.getElementById("cs-pmc");
+      pmc.setAttribute("x1", sx(0)); pmc.setAttribute("y1", sy(0));
+      pmc.setAttribute("x2", sx(5)); pmc.setAttribute("y2", sy(5));
 
-      const lblMd = document.getElementById("cs-lbl-md");
-      lblMd.setAttribute("x", Math.min(540, sx(xMdEnd) - 10));
-      lblMd.setAttribute("y", Math.max(58, sy(2 * d * xMdEnd) + 18));
+      const slopeSmc = 1.0 + 2.0 * d;
+      const xSmcEnd = Math.min(5, yMax / slopeSmc);
+      const smc = document.getElementById("cs-smc");
+      smc.setAttribute("x1", sx(0)); smc.setAttribute("y1", sy(0));
+      smc.setAttribute("x2", sx(xSmcEnd)); smc.setAttribute("y2", sy(slopeSmc * xSmcEnd));
 
-      // DWL polygon if no deal
+      const lblSmc = document.getElementById("cs-lbl-smc");
+      lblSmc.setAttribute("x", Math.min(460, Math.max(180, sx(xSmcEnd) - 115)));
+      lblSmc.setAttribute("y", Math.max(54, sy(slopeSmc * xSmcEnd) + 14));
+
+      // DWL polygon if no deal (matches Slide 9: Ban DWL on [0, xe] or Over-graze DWL on [xe, 4])
       const dwl = document.getElementById("cs-dwl");
+      const lblDwl = document.getElementById("cs-lbl-dwl");
       if (!deal) {
         if (ruling === "B") {
-          const yMd4 = Math.min(yMax, 2 * d * 4);
-          dwl.setAttribute("points", `${sx(xe)},${sy(yInt)} ${sx(4)},${sy(0)} ${sx(4)},${sy(yMd4)}`);
+          dwl.setAttribute("fill", "#a04434");
+          dwl.setAttribute("fill-opacity", "0.18");
+          const ySmc4 = slopeSmc * 4.0;
+          if (ySmc4 <= yMax) {
+            dwl.setAttribute("points", `${sx(xe)},${sy(4)} ${sx(4)},${sy(4)} ${sx(4)},${sy(ySmc4)}`);
+          } else {
+            const xClip = yMax / slopeSmc;
+            dwl.setAttribute("points", `${sx(xe)},${sy(4)} ${sx(4)},${sy(4)} ${sx(4)},${sy(yMax)} ${sx(xClip)},${sy(yMax)}`);
+          }
+          lblDwl.setAttribute("x", sx(0.35 * xe + 0.65 * 4));
+          lblDwl.setAttribute("y", sy(Math.min(yMax - 0.8, 4.0 + 0.35 * (Math.min(yMax, ySmc4) - 4.0))));
+          lblDwl.setAttribute("fill", "#a04434");
+          lblDwl.textContent = `DWL = ${gains.toFixed(1)}`;
         } else {
-          dwl.setAttribute("points", `${sx(0)},${sy(4)} ${sx(0)},${sy(0)} ${sx(xe)},${sy(yInt)}`);
+          dwl.setAttribute("fill", "#24325c");
+          dwl.setAttribute("fill-opacity", "0.12");
+          dwl.setAttribute("points", `${sx(0)},${sy(0)} ${sx(0)},${sy(4)} ${sx(xe)},${sy(4)}`);
+          lblDwl.setAttribute("x", sx(0.35 * xe));
+          lblDwl.setAttribute("y", sy(2.7));
+          lblDwl.setAttribute("fill", "#24325c");
+          lblDwl.textContent = `Ban DWL = ${gains.toFixed(1)}`;
         }
       } else {
         dwl.setAttribute("points", "");
+        lblDwl.textContent = "";
       }
 
-      // Drop lines & dots
+      // Drop lines & dots (both E* and E sit on SMB = 4)
       const de = document.getElementById("cs-drop-e");
       de.setAttribute("x1", sx(xe)); de.setAttribute("y1", sy(0));
-      de.setAttribute("x2", sx(xe)); de.setAttribute("y2", sy(yInt));
+      de.setAttribute("x2", sx(xe)); de.setAttribute("y2", sy(4));
       document.getElementById("cs-pt-e").setAttribute("cx", sx(xe));
-      document.getElementById("cs-pt-e").setAttribute("cy", sy(yInt));
+      document.getElementById("cs-pt-e").setAttribute("cy", sy(4));
       const le = document.getElementById("cs-lbl-e");
-      le.setAttribute("x", sx(xe) + 8); le.setAttribute("y", sy(yInt) - 8);
-      le.textContent = `xᵉ = ${xe.toFixed(2)}`;
+      le.setAttribute("x", sx(xe) - 4); le.setAttribute("y", sy(4) - 10);
+      le.setAttribute("text-anchor", "end");
+      le.textContent = `E* (xᵉ=${xe.toFixed(2)})`;
 
       const da = document.getElementById("cs-drop-act");
       da.setAttribute("x1", sx(xAct)); da.setAttribute("y1", sy(0));
-      da.setAttribute("x2", sx(xAct)); da.setAttribute("y2", sy(4 - xAct));
+      da.setAttribute("x2", sx(xAct)); da.setAttribute("y2", sy(4));
       document.getElementById("cs-pt-act").setAttribute("cx", sx(xAct));
-      document.getElementById("cs-pt-act").setAttribute("cy", sy(Math.max(0, 4 - xAct)));
+      document.getElementById("cs-pt-act").setAttribute("cy", sy(4));
       const la = document.getElementById("cs-lbl-act");
-      la.setAttribute("x", sx(xAct) + (xAct > 3.5 ? -58 : 8));
-      la.setAttribute("y", sy(Math.max(0, 4 - xAct)) + 16);
+      la.setAttribute("x", sx(xAct) + (xAct > 3.5 ? 8 : 10));
+      la.setAttribute("y", sy(4) + 16);
       la.textContent = deal ? "" : `No deal (x=${x0})`;
 
       // Readouts
@@ -658,17 +686,17 @@ $$u_i(e_i, e_{-i}) = \Bigl(12 - \sum_{j=1}^N e_j\Bigr) e_i.$$
 
 ---
 
-## Dynamic Commons: A Concrete $N = 3$ Village Forest {.compact}
+## Dynamic Commons: A Concrete $N = 2$ Village Forest {.compact}
 
-Three villagers share an unowned forest of $y = 12$ trees over **two dates**. Today each cuts $h_i$; whatever remains, $12 - h_1 - h_2 - h_3$, is split **equally three ways** tomorrow. With log utility and no discounting:
-$$U_1(h_1; h_2, h_3) = \ln h_1 + \ln\!\left(\frac{12 - h_1 - h_2 - h_3}{3}\right).$$
+Two villagers share an unowned forest of $y = 12$ trees over **two dates**. Today each cuts $h_i$; whatever remains, $12 - h_1 - h_2$, is split **equally two ways** tomorrow. With log utility and no discounting *(same setup as PS3 Q6)*:
+$$U_1(h_1; h_2) = \ln h_1 + \ln\!\left(\frac{12 - h_1 - h_2}{2}\right).$$
 
 ::: {.incremental}
-1. **Social planner** ($r = 0$, smooths consumption): $h_i^* = 2$ today, $c_{\text{tomorrow}}^* = 2 \implies U_i^* = \ln 2 + \ln 2 = \ln 4 \approx 1.39$.
-2. **Villager 1's best response** (taking $h_2, h_3$ as given):
-   $$\frac{1}{h_1} - \frac{1}{12 - h_1 - h_2 - h_3} = 0 \implies h_1^{BR} = \frac{12 - h_2 - h_3}{2}.$$
-3. **Symmetric Nash equilibrium ($h_1 = h_2 = h_3 = h^N$):**
-   $$2h^N = 12 - 2h^N \implies h^N = 3 \text{ today (9 cut!)}, \quad c_{\text{tomorrow}}^N = \frac{12 - 9}{3} = 1 \implies U_i^N = \ln 3 \approx 1.10 < \ln 4.$$
+1. **Social planner** ($r = 0$, smooths consumption): $h_i^* = 3$ today, $c_{\text{tomorrow}}^* = 3 \implies U_i^* = \ln 3 + \ln 3 = \ln 9 \approx 2.20$.
+2. **Villager 1's best response** (taking $h_2$ as given):
+   $$\frac{1}{h_1} - \frac{1}{12 - h_1 - h_2} = 0 \implies h_1^{BR}(h_2) = \frac{12 - h_2}{2}.$$
+3. **Symmetric Nash equilibrium ($h_1 = h_2 = h^N$):**
+   $$2h^N = 12 - h^N \implies h^N = 4 \text{ today (8 cut!)}, \quad c_{\text{tomorrow}}^N = \frac{12 - 8}{2} = 2 \implies U_i^N = \ln 8 \approx 2.08 < \ln 9.$$
 :::
 
 ::: {.fragment}
@@ -692,7 +720,7 @@ Now let **$N$ villagers** share $y$ trees: $U_i = \ln h_i + \ln\!\bigl(\frac{y -
 ::: {.fragment}
 ::: {.callout-note}
 ## Intuition & PS3 Q6 Connection
-If you leave 1 extra tree standing today, you only get **$1/N$** of it tomorrow—the other $(N-1)/N$ goes to your neighbors. That is equivalent to saving at a **negative interest rate** ($-66.7\%$ for $N=3$; **$-50\%$ for $N=2$ in PS3 Q6**!).
+If you leave 1 extra tree standing today, you only get **$1/N$** of it tomorrow—the other $(N-1)/N$ goes to your neighbors. That is equivalent to saving at a **negative interest rate** (**$-50\%$ for $N=2$**, $-66.7\%$ for $N=3$, and $-90\%$ for $N=10$!).
 :::
 :::
 
