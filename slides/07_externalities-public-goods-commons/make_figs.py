@@ -241,35 +241,60 @@ def make_fig_coase_rancher_farmer():
     ax1.set_title("Total Profits: Private vs. Joint Optimum")
     style_axes(ax1)
 
-    # ---- Right panel: Marginal Profit vs Marginal Damage (PS3 Q5.1 layout) ----
+    # ---- Right panel: Standard Externality View (SMB = PMB = 4, PMC = x, SMC = 2x) ----
     xm = np.linspace(0, 5.0, 300)
-    mp_r = 4.0 - xm
-    md_w = xm
+    smb = np.full_like(xm, 4.0)
+    pmc = xm
+    smc = 2.0 * xm  # PMC + MEC = x + x
 
-    ax2.plot(xm, mp_r, color=NAVY, lw=2.3, zorder=3)
-    ax2.plot(xm, md_w, color=RUST, lw=2.3, zorder=3)
+    ax2.plot(xm, smb, color=NAVY, lw=2.3, zorder=3)
+    ax2.plot(xm, pmc, color=SLATE, lw=2.1, zorder=3)
+    ax2.plot(xm, smc, color=RUST, lw=2.3, zorder=3)
 
+    # Lightly shaded Ban DWL triangle between x = 0 and x^e = 2 (area = 0.5 * 2 * 4 = 4)
+    x_ban = np.linspace(0.0, 2.0, 120)
+    ax2.fill_between(x_ban, 2.0 * x_ban, 4.0, color=NAVY, alpha=0.10, zorder=2)
+
+    # Shaded over-grazing DWL triangle between x^e = 2 and x^0 = 4 (area = 0.5 * 2 * 4 = 4)
     x_dwl = np.linspace(2.0, 4.0, 120)
-    ax2.fill_between(x_dwl, 4.0 - x_dwl, x_dwl, color=RUST, alpha=0.18, zorder=2)
+    ax2.fill_between(x_dwl, 4.0, 2.0 * x_dwl, color=RUST, alpha=0.18, zorder=2)
 
+    # Pigouvian tax wedge t* = MEC(2) = 2 between SMC(2)=4 and PMC(2)=2
+    ax2.annotate(
+        "", xy=(2.0, 3.92), xytext=(2.0, 2.08),
+        arrowprops=dict(arrowstyle="<->", color=AMBER, lw=2.1),
+        zorder=5
+    )
+    ax2.text(2.14, 3.18, r"$t^* = 2$", color=AMBER, fontsize=10.0,
+             fontweight="bold", ha="left", va="center")
+
+    # Drop lines
     ax2.plot([2.0, 2.0], [0, 2.0], color=GREEN, ls="--", lw=1.1, zorder=2)
-    ax2.plot([0, 2.0], [2.0, 2.0], color=AMBER, ls="--", lw=1.1, zorder=2)
+    ax2.plot([0, 2.0], [2.0, 2.0], color=SLATE, ls=":", lw=1.0, zorder=2)
+    ax2.plot([4.0, 4.0], [0, 4.0], color=NAVY, ls=":", lw=1.1, zorder=2)
 
-    ax2.scatter([2.0], [2.0], color=GREEN, s=60, zorder=6, edgecolor="white", lw=1.1)
-    ax2.scatter([4.0], [0.0], color=RUST, s=55, zorder=6, edgecolor="white", lw=1.1)
+    # Equilibrium points
+    ax2.scatter([2.0], [4.0], color=GREEN, s=60, zorder=6, edgecolor="white", lw=1.1)
+    ax2.scatter([4.0], [4.0], color=RUST, s=55, zorder=6, edgecolor="white", lw=1.1)
 
-    ax2.text(2.0, 2.42, r"$E^*$ ($t^*=2$)", color=GREEN, fontsize=9.5, fontweight="bold", ha="center")
-    ax2.text(3.35, 1.85, "DWL = 4", color=RUST, fontsize=9.8, fontweight="bold", ha="center")
-    ax2.text(0.35, 3.85, r"Rancher $\Pi_R'(x) = 4 - x$", color=NAVY, fontsize=9.5, fontweight="bold")
-    ax2.text(4.15, 4.55, r"$MEC$: $-\Pi_W'(x) = x$", color=RUST, fontsize=9.5, fontweight="bold", ha="right")
+    ax2.text(1.82, 4.42, r"$E^*$", color=GREEN, fontsize=10.5, fontweight="bold", ha="center", va="bottom")
+    ax2.text(4.14, 3.55, r"$E$", color=RUST, fontsize=10.5, fontweight="bold", ha="left", va="top")
+    ax2.text(0.58, 2.95, "Ban\nDWL = 4", color=NAVY, fontsize=8.8, fontweight="bold", ha="center", va="center")
+    ax2.text(3.35, 5.25, "DWL = 4", color=RUST, fontsize=9.8, fontweight="bold", ha="center", va="center")
+
+    # Direct curve labels
+    ax2.text(0.14, 4.25, r"$SMB = PMB = 4$", color=NAVY, fontsize=9.2, fontweight="bold", ha="left", va="bottom")
+    ax2.text(4.90, 5.20, r"$PMC = x$", color=SLATE, fontsize=9.4, fontweight="bold", ha="right", va="bottom")
+    ax2.text(3.60, 8.15, r"$SMC = PMC + MEC = 2x$", color=RUST, fontsize=9.2, fontweight="bold", ha="right", va="bottom")
 
     ax2.set_xlim(0, 5.0)
-    ax2.set_ylim(0, 5.0)
+    ax2.set_ylim(0, 9.5)
     ax2.set_xticks([0, 1, 2, 3, 4, 5])
     ax2.set_xticklabels(["0", "1", r"$x^e=2$", "3", r"$x^0=4$", "5"])
+    ax2.set_yticks([0, 2, 4, 6, 8])
     ax2.set_xlabel("Herd size $x$ (head of cattle)")
-    ax2.set_ylabel("Marginal Profit / Marginal External Cost ($)")
-    ax2.set_title("Marginal View (and Pigouvian Tax $t^* = 2$)")
+    ax2.set_ylabel("Price / Marginal Cost ($)")
+    ax2.set_title("Marginal View: Private vs. Social Marginal Cost")
     style_axes(ax2)
 
     fig.savefig(os.path.join(OUT_DIR, "fig_coase_rancher_farmer.png"))

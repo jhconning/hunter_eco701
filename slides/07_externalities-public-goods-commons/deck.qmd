@@ -54,14 +54,14 @@ $$MRS = \underbrace{\frac{u_x}{u_y} = \frac{p_x}{p_y} = \frac{c_x^P}{c_y^P}}_{\t
 
 Two physical/institutional properties separate market goods from market-failure settings:
 
-| | **Excludable** *(can charge a price)* | **Non-excludable** *(cannot bar access)* |
+| | **Rival** *(my use reduces yours)* | **Non-rival** *(one unit serves all)* |
 |---|---|---|
-| **Rival** *(my use reduces yours)* | **Private goods**<br>Grain, clothing, private farmland | **Common-pool resources (Commons)**<br>Shared lake (PS1 Q1), village forest (PS3 Q6), open-web AI training corpus |
-| **Non-rival** *(one unit serves all)* | **Club goods**<br>Cable TV, toll bridge, patent-protected software | **Pure public goods**<br>Clean air, national defense, basic research, lighthouse |
+| **Excludable** *(can charge a price)* | **Private goods**<br>Grain, clothing, private farmland | **Club goods**<br>Cable TV, toll bridge, patent-protected software |
+| **Non-excludable** *(cannot bar access)* | **Common-pool resources (Commons)**<br>Shared lake (PS1 Q1), village forest (PS3 Q6), open-web AI training corpus | **Pure public goods**<br>Clean air, national defense, basic research, lighthouse |
 
 ::: {.fragment}
 - **Non-excludability** creates **free-riding** (public goods) or **over-extraction** (commons).
-- **Excludability is institutional, not purely physical:** fences, digital paywalls, fishing quotas, and property law shift goods across columns.
+- **Excludability is institutional, not purely physical:** fences, digital paywalls, fishing quotas, and property law shift goods across rows.
 :::
 
 ---
@@ -128,12 +128,12 @@ A rancher chooses herd size $x$ next to an unfenced wheat farm. Cattle stray and
 $$\Pi_R(x) = 4x - \tfrac{1}{2}x^2, \qquad \Pi_W(x) = 8 - \tfrac{1}{2}x^2.$$
 
 ::: {.incremental}
-- **Private optimum ($x^0$):** ignoring the farmer, the rancher sets $\Pi_R'(x) = 4 - x = 0 \implies x^0 = 4$.
+- **Private optimum ($x^0$):** selling at price $PMB = SMB = 4$ with private marginal cost $PMC = x$, the rancher ignores the farmer and sets $PMB = PMC$ ($\Pi_R'(x) = 4 - x = 0$) $\implies x^0 = 4$.
   - $\Pi_R(4) = 8$, $\Pi_W(4) = 0$, **Joint profit $= 8$**.
-- **Joint (efficient) optimum ($x^e$):** maximizing $\Pi_R(x) + \Pi_W(x)$ sets marginal profit equal to marginal external cost ($MEC = -\Pi_W'(x)$):
-  $$\Pi_R'(x^e) = -\Pi_W'(x^e) \implies 4 - x^e = x^e \implies x^e = 2.$$
+- **Joint (efficient) optimum ($x^e$):** adding marginal external cost $MEC = -\Pi_W'(x) = x$ gives $SMC = PMC + MEC = 2x$; efficiency sets $SMB = SMC$ (equivalently $\Pi_R'(x^e) = MEC$):
+  $$4 = 2x^e \iff 4 - x^e = x^e \implies x^e = 2.$$
   - $\Pi_R(2) = 6$, $\Pi_W(2) = 6$, **Joint profit $= 12$**.
-- **Deadweight loss:** $12 - 8 = 4$ (triangle area $\frac{1}{2}(4 - 2)(4) = 4$; Pigouvian tax $t^* = MEC(2) = 2$).
+- **Deadweight loss:** $12 - 8 = 4$ (triangle area $\frac{1}{2}(4 - 2)(8 - 4) = 4$; Pigouvian tax $t^* = MEC(2) = 2$).
 :::
 
 ---
@@ -144,7 +144,7 @@ $$\Pi_R(x) = 4x - \tfrac{1}{2}x^2, \qquad \Pi_W(x) = 8 - \tfrac{1}{2}x^2.$$
 
 ::: {.fragment}
 - **Left:** Joint profit peaks at $x^e = 2$ ($\$12$ vs. $\$8$ at either $x = 0$ or $x^0 = 4$ — **$\$4$ in gains from trade**).
-- **Right:** Same optimum in marginal terms ($\Pi_R'(x) = -\Pi_W'(x)$ at $t^* = 2$), with the shaded **DWL triangle $= 4$** *(mirrors PS3 Q5.1)*.
+- **Right:** Same externality geometry as Slide 4: private $E$ at $SMB = PMC$ ($x^0 = 4$), optimum $E^*$ at $SMB = SMC$ ($x^e = 2$, tax $t^* = 2$), and **DWL $= 4$** *(moving $PMC$ left gives the $\Pi_R'(x) = MEC$ plot in PS3 Q5.1)*.
 :::
 
 ---

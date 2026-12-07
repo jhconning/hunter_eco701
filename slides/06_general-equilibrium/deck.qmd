@@ -3713,6 +3713,61 @@ With well-behaved (convex) preferences and complete contracts, **any** Pareto-ef
 
 ---
 
+## Planner vs. Market: Setting Up Both Problems {.compact}
+
+:::: {.columns}
+::: {.column width="49%"}
+**1. Decentralized Market (Agent $i$)**
+
+Each consumer $i \in \{1,\dots,m\}$ takes prices $p$ and wealth $I_i = p \cdot \bar{x}_i$ as given:
+$$\max_{x_i}\; u_i(x_i) \quad \text{s.t.} \quad \textstyle\sum_j p_j x_{ij} = I_i$$
+
+**Lagrangian:**
+$$\mathcal{L}_i = u_i(x_i) + \lambda_i\!\bigl(I_i - \textstyle\sum_j p_j x_{ij}\bigr)$$
+
+**Market FOC** (every agent $i$, good $j$):
+$$\frac{\partial u_i}{\partial x_{ij}} = \lambda_i p_j \;\iff\; \frac{1}{\lambda_i}\frac{\partial u_i}{\partial x_{ij}} = p_j$$
+
+Here $\lambda_i = \partial V_i / \partial I_i > 0$ is agent $i$'s **marginal utility of income**.
+:::
+
+::: {.column width="49%"}
+**2. Weighted Social Planner**
+
+A planner chooses all bundles $\{x_i\}$ with Pareto weights $\alpha_i > 0$ subject to aggregate resources:
+$$\max_{\{x_i\}}\; \textstyle\sum_i \alpha_i u_i(x_i) \quad \text{s.t.} \quad \textstyle\sum_i x_{ij} = \bar{x}_j \;\;\forall j$$
+
+**Lagrangian:**
+$$\mathcal{L}_P = \textstyle\sum_i \alpha_i u_i(x_i) + \textstyle\sum_j \mu_j\!\bigl(\bar{x}_j - \textstyle\sum_i x_{ij}\bigr)$$
+
+**Planner FOC** (every agent $i$, good $j$):
+$$\alpha_i \frac{\partial u_i}{\partial x_{ij}} = \mu_j$$
+
+Here $\mu_j > 0$ is the **shadow price** of good $j$.
+:::
+::::
+
+---
+
+## Inferring the Market's Implicit Welfare Weights (Negishi) {.compact}
+
+Compare the two first-order conditions side by side for every person $i$ and good $j$:
+
+$$\underbrace{\frac{1}{\lambda_i}\frac{\partial u_i}{\partial x_{ij}} = p_j}_{\text{Competitive market}} \qquad \Longleftrightarrow \qquad \underbrace{\alpha_i \frac{\partial u_i}{\partial x_{ij}} = \mu_j}_{\text{Social planner}}$$
+
+::: {.callout-note}
+## Negishi (1960) Welfare-Weight Correspondence
+Setting shadow prices $\mu_j = p_j$ and **Negishi weights** $\alpha_i = 1/\lambda_i$ (unique up to a common scale), any competitive equilibrium solves the weighted social planner's problem. From any market equilibrium, we can read off the planner's implied weights directly as the **inverse of each person's marginal utility of income**.
+:::
+
+::: {.incremental}
+- **What $\alpha_i = 1/\lambda_i$ means economically:** under diminishing marginal utility of income, a **richer** person has a *smaller* $\lambda_i$, so the market acts as a planner who assigns them a **larger welfare weight** $\alpha_i$.
+- **Concrete check (log utility):** if $u_i(x_i) = \sum_j \beta_j \ln x_{ij}$ (with $\sum_j \beta_j = 1$), then $\lambda_i = 1/I_i \implies \alpha_i = I_i$: the market weights each individual in direct proportion to their **wealth** $I_i$.
+- **Link to the Second Welfare Theorem:** lump-sum transfers ($E \to E'$) change each person's wealth $I_i$, which shifts $\lambda_i$ and moves the economy to a different set of implied planner weights $\alpha_i = 1/\lambda_i$ along the UPF.
+:::
+
+---
+
 ## Distributional Neutrality & the Policy Division of Labor {.compact}
 
 In competitive exchange, every agent stays on their budget line: $p^* \cdot x_i^* = p^* \cdot \bar{x}_i$.
