@@ -18,11 +18,11 @@ format:
 
 ## Market Failures: when prices miss the social cost/benefit
 
-The **First Welfare Theorem** showed that competitive equilibrium is Pareto efficient (under the right conditions). Today we ask: **what happens when those conditions are violated and market prices fail to deliver efficient outcomes?**
+The **First Welfare Theorem** showed that competitive equilibrium is Pareto efficient (under the right conditions). **What happens when those conditions are violated and market prices fail to deliver efficient outcomes?**
 
-- **Four linked settings, one analytical lens:**
+- **Four settings, one analytical lens:**
   1. **Externalities & Pigou:** when private marginal cost ($PMC$) diverges from social marginal cost ($SMC$), or $PMB \neq SMB$.
-  2. **Coasean bargaining & property rights:** when assigning missing property rights and private bargains fix externalities—and when transaction costs or credit constraints block them.
+  2. **Coasean bargaining & property rights:** when assigning missing property rights and private bargains might fix externalities—and when transaction costs or credit constraints block them.
   3. **Public goods:** vertical demand summation, Samuelson condition, and $N$-player free-riding.
   4. **The commons (static & dynamic):** $N$-player rent dissipation, over-harvesting over time, Ostrom governance, and AI model collapse.
 
@@ -40,7 +40,7 @@ $$MRS = \underbrace{\frac{u_x}{u_y} = \frac{p_x}{p_y} = \frac{c_x^P}{c_y^P}}_{\t
 
 ::: {.incremental}
 - **1. Market power & increasing returns (Topic 6):** breaks the left bracket ($p \neq PMC$, e.g., our ICC price-setter).
-- **2. Externalities, public goods, commons & coordination failures (Topic 7 — today):** missing markets break the right bracket ($PMC \neq SMC$ or $PMB \neq SMB$). Closes **Week 1's Fishermen's Dilemma** loop at full analytical depth ($N$ players, dynamics, wealth & credit constraints).
+- **2. Externalities, public goods, commons & coordination failures (Topic 7):** missing markets break the right bracket ($PMC \neq SMC$ or $PMB \neq SMB$). Closes **Week 1's Fishermen's Dilemma** loop at full analytical depth ($N$ players, dynamics, wealth & credit constraints).
 - **3. Asymmetric information (Topic 8 — next week):** hidden action and hidden types keep *bilateral* contracts incomplete.
 :::
 
@@ -87,7 +87,7 @@ $$SMC(Q) = PMC(Q) + MEC(Q).$$
 ::::
 
 ::: {.fragment}
-> **Not an externality (*pecuniary*):** a rival entering and lowering your price works *through* prices—no missing market, no market failure.
+> **Pecuniary (price) externalities are generally not market failure externalities:** a rival entering and lowering your price works *through* prices. There is no missing market, and no market failure.
 :::
 
 ---
