@@ -562,6 +562,7 @@ Now write the same logic for a general two-firm production externality: upstream
 3. **Pigouvian tax $t^*$:** tax $S$ at $t^* = c_x^F(f^e, x^e)$ per unit of $x$. Then $S$ maximizes $p_s s - c^S(s, x) - t^* x$, restoring $-c_x^S = t^* = c_x^F$.
 4. **Tradable permits (cap-and-trade):** cap total pollution at $\bar{x} = x^e$; market permit price clears at $q^* = t^*$.
    - *Distribution matters (BH):* Pigouvian taxes and **auctioned** permits transfer scarcity rents to the public; **grandfathered** permits hand them as windfalls to incumbents—same efficiency $x^e$, opposite distribution.
+   - *Kaldor–Hicks vs. Pareto:* cutting $x^0 \to x^e$ raises total surplus (a **Kaldor–Hicks** / potential Pareto gain), but becomes an actual **Pareto improvement** only when losers are compensated (via Coasean side-payments or rebated tax/permit revenue).
 :::
 
 ::: {.fragment}
