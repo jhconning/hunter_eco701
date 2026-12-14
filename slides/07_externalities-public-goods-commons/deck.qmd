@@ -995,7 +995,7 @@ If you leave 1 extra tree standing today, you only get **$1/N$** of it tomorrow�
         document.getElementById("np-k5").innerHTML = "Full security &theta;*:";
         document.getElementById("np-v4").textContent = `${cur.rEff.toFixed(1)}%`;
         document.getElementById("np-v5").textContent = "1.00";
-        document.getElementById("np-note").innerHTML = `At N = ${N}, unowned trees yield effective return <b>${cur.rEff.toFixed(1)}%</b> (PS3 Q6 is N = 2, &theta; = 0 &rArr; &minus;50%).`;
+        document.getElementById("np-note").innerHTML = `<b>&theta; &isin; [0,1]</b> = share of poaching prevented, raising your kept return on saved trees from 1/N to <i>k</i> = 1/N + &theta;(1&minus;1/N). At N = ${N}, effective return is <b>${cur.rEff.toFixed(1)}%</b> (PS3 Q6: N = 2, &theta; = 0 &rArr; &minus;50%).`;
         document.getElementById("np-foot").textContent = "Curve plots consumption-smoothing efficiency √(c₁c₂)/c* (%). With θ = 0, H^N → 12 as N grows.";
       } else {
         document.getElementById("np-title").innerHTML = "Public Good: u<sub>i</sub> = 2 ln(G) &minus; (1 &minus; s)g<sub>i</sub>";
