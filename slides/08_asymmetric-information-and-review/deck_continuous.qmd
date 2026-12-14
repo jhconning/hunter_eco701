@@ -1,0 +1,767 @@
+---
+title: "Microeconomic Theory"
+subtitle: "Topic 8: Asymmetric Information, Efficiency Wages, Empirical Framing & Final Review"
+author: "Jonathan Conning"
+description: "ECO 701 Topic 8: Incomplete Contracts, Moral Hazard, Efficiency Wages (BH Ch. 10), Multitasking & AI Reward Hacking, Empirical Framing, and Final Exam Review"
+deploy: false
+institute: "Hunter College, Dept. of Economics"
+format:
+  revealjs:
+    theme: [default, ../_shared/eco701-revealjs.scss]
+    slide-number: true
+    footer: ""
+    html-math-method: katex
+    chalkboard: true
+    width: 1280
+    height: 720
+---
+
+## Asymmetric Information & Incomplete Contracts
+
+Even when there are **no bystanders** (no pollution, no shared lake), markets can still fail **inside a bilateral contract** whenever one side has private information the other cannot observe or verify.
+
+- **Today's roadmap:**
+  1. **Moral hazard & incomplete contracts:** why hidden action breaks full insurance and forces prices to carry incentive duties.
+  2. **Efficiency wages & labor discipline (BH Ch. 10):** worker best-response effort $e(w)$, the **Solow condition**, and **involuntary unemployment** in general equilibrium.
+  3. **Multitasking, AI reward hacking & adverse selection:** Holmström–Milgrom (1991), Amodei et al. (2016), and hidden types.
+  4. **How micro theory frames empirical work** + **Final Exam Review**.
+
+> Readings: Nicholson & Snyder Ch. 18; Bowles & Halliday Ch. 5, 10 & 11; optional: Holmström & Milgrom (1991), Amodei et al. (2016).
+
+---
+
+## Closing the First Welfare Theorem Loop (BH Eq. 14.6) {.compact}
+
+$$MRS = \underbrace{\frac{u_x}{u_y} = \frac{p_x}{p_y}}_{\text{Price-taking}} = \underbrace{\frac{c_x^P}{c_y^P} = \frac{c_x^S}{c_y^S}}_{\text{Complete contracts}} = MSRT.$$
+
+::: {.incremental}
+- **Topic 6 (Market power):** price-setting breaks $p = PMC$ (monopoly DWL on the ICC).
+- **Topic 7 (Externalities, public goods, commons):** missing markets between bystanders break $PMC = SMC$.
+- **Topic 8 (Asymmetric information — today):** even between two willing traders, **hidden action (moral hazard)** or **hidden type (adverse selection)** makes contracts **incomplete**—courts cannot enforce what they cannot verify.
+:::
+
+::: {.fragment}
+> **Key consequence:** When a contract is incomplete, the **price itself** (wage, interest rate, deductible) must do *two* jobs: allocate resources **and** provide incentives. As a result, markets often **do not clear** in equilibrium.
+:::
+
+---
+
+## Moral Hazard in Two Classic Settings {.compact}
+
+In a **principal–agent problem**, a **principal** (insurer, lender, employer) contracts with an **agent** whose effort $e$ is **non-verifiable**. Because effort-contingent contracts are unenforceable, the contract must tie incentives to **contractible outcomes**.
+
+:::: {.columns}
+::: {.column width="48%"}
+### Credit & Insurance (NS 18)
+- In **Topic 5**, a risk-averse agent at fair prices wanted **full insurance** ($c_b = c_g$).
+- **Hidden action:** if effort raises the good-state probability ($p > q$) at cost $B > 0$, full insurance **destroys all incentive to be careful**.
+- **Risk–incentive trade-off:** optimal contracts keep the agent partially exposed (**deductibles, co-pays, collateral, equity share**) — *"skin in the game"* to reward good outcomes.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Labor Market (BH Ch. 10–11; Part I)
+- Firms buy a worker's *hours*, not their *effort*—and at a market-clearing wage, firing carries **no penalty**.
+- **Efficiency wage:** firms pay **above** the fallback wage to create an **employment rent**, disciplining effort and generating **involuntary unemployment** in equilibrium.
+:::
+::::
+
+---
+
+## Part I:<br> Efficiency Wages and<br>Labor Discipline  {.divider}
+
+Incomplete labor contracts, the Solow condition, and equilibrium unemployment
+
+---
+
+## Why Labor Is Not Like the Market for Apples {.compact}
+
+:::: {.columns}
+::: {.column width="48%"}
+### Market for Apples *(Complete)*
+- Quality, weight, and delivery are **observable and verifiable** at the moment of trade.
+- Price clears the market ($Q^D = Q^S$).
+- Buyers and sellers are **indifferent at the margin** (zero rent on the last apple).
+:::
+
+::: {.column width="52%"}
+### Market for Labor *(Incomplete)*
+- Employers can contract on **time** (hours, attendance), **not effort** (care, focus, initiative).
+- Effort is **non-verifiable**: when output is low or a defect occurs, neither a manager nor a court can separate **shirking** from **bad luck, faulty tools, or demand shocks**.
+:::
+::::
+
+::: {.fragment style="margin-top: 1.1em; padding: 0.7em 1.0em; background: #f7f6f2; border-left: 4px solid #b8842a; border-radius: 4px; font-size: 1.02em; color: #1c2430;"}
+**The puzzle:** If a firm cannot write a court-enforceable contract on effort—and cannot simply fine workers for bad luck—how does it motivate effort, and why doesn't the wage fall to clear the labor market?
+:::
+
+---
+
+## Historical Puzzle: Henry Ford's \$5 Day (1914) {.compact}
+
+:::: {.columns}
+::: {.column width="52%"}
+::: {.incremental}
+- **The problem (1913):** After years of long, arduous assembly-line shifts, workers quit in droves—annual turnover hit **~370%** with heavy absenteeism.
+- **The shock (Jan 1914):** Ford cut shifts from 9 to 8 hours and **more than doubled** pay ($\$2.34 \to \$5.00$/day)—triggering queues of thousands outside Highland Park.
+- **The surprise** *(Raff & Summers, 1987)*: Standard S&D said Ford was throwing away money—yet turnover plunged to **~16%**, effort surged, and **profits rose**.
+- **The mechanism:** Paying *above* fallback created an **employment rent**—so **fear of losing a good job** disciplined effort.
+:::
+:::
+
+::: {.column width="48%"}
+![](figs/ford_assembly_line_1913.jpg){fig-align="center" width="100%"}
+
+::: {style="font-size: 0.72em; color: #5a6578; text-align: center; margin-top: 4px;"}
+Ford Highland Park assembly line, 1913 (Wikimedia Commons, Public Domain).
+:::
+:::
+::::
+
+---
+
+## Rents, Ex-Post Distortion & the "Reserve Army" {.compact}
+
+::: {.incremental}
+- **Ex-post distortion for ex-ante efficiency:** Leaving qualified applicants unemployed looks *ex-post* wasteful—an unemployed worker would happily work for less. Yet firms **refuse to cut wages** because that *ex-post* distortion (the rent + costly job loss) is what sustains *ex-ante* effort.
+- **General equilibrium catch:** What if *every* firm tries to pay above the market-clearing wage? Full employment is impossible—if a fired worker could walk across the street into an identical job tomorrow, firing would carry **no penalty**.
+- **The "Reserve Army of the Unemployed":** Equilibrium **involuntary unemployment** *(Shapiro & Stiglitz, 1984; Bowles, 1985)* acts as the discipline device—a modern game-theoretic formalization of the *reserve army of the unemployed*.
+:::
+
+::: {.fragment}
+> **Next:** We solve a self-contained **principal–agent model**—deriving worker effort $e^*(w)$, the firm's wage $w^*$, and aggregate unemployment $u^*$.
+:::
+
+---
+
+## Principal–Agent Contract Design as Constrained Optimization {.compact}
+
+An employer's contract design problem can be framed as a standard constrained maximization, with one game-theory twist:
+
+$$\max_{w,\, L,\, e}\; \Pi(w, L, e) = f(e \cdot L) - wL \qquad \text{subject to:}$$
+
+$$\begin{aligned}
+U(e;\, w) \ge \bar{U} &\qquad \textbf{(PC)}\;\text{ Participation Constraint} \\
+e \in \arg\max_{\tilde{e} \in [0, 1)}\; U(\tilde{e};\, w) &\qquad \textbf{(IC)}\;\text{ Incentive Compatibility Constraint}
+\end{aligned}
+$$
+
+::: {.incremental}
+- **Complete contracts (first-best):** If effort $e$ were verifiable, only **(PC)** would apply—the firm dictates $e$ and pushes the worker onto $U = \bar{U}$ (zero rent, like Topic 6's TIOLI).
+- **The Stackelberg twist:** Because $e$ is hidden, **(IC)** nests the worker's own optimization problem *inside* the firm's constraint set (leader–follower game).
+- **How we solve it:** Replace the nested $\arg\max$ in **(IC)** with the worker's **best-response function $e = e^*(w)$** (next three slides), then substitute it into the firm's objective—separating cost minimization from choosing $L$.
+:::
+
+---
+
+## Stage 2 (Agent): The Worker's Optimization Problem {.compact}
+
+::: {.incremental}
+- **Fallback (reservation wage $w_R$):** Outside the firm (menial job / UI benefits), the worker earns $w_R$ ($\bar{U} = w_R$).
+- **Firm's contract:** Pays $w > w_R$, but **dismisses** workers caught shirking (leaving $w_R$). Effort $e \in [0, 1)$ has convex cost $c(e)$ ($c(0)=0,\, c'>0,\, c''>0$) and cuts detection risk: $t(e) = q\,(1 - e),\; q \in (0, 1]$.
+- **Worker's expected payoff:**
+  $$U(e;\, w) = \bigl(1 - t(e)\bigr)\,w + t(e)\,w_R - c(e) = w - c(e) - t(e)\underbrace{(w - w_R)}_{\text{economic rent}}.$$
+- **The agent's two decisions:**
+  - **Accept the job? (PC):** $U(e;\, w) \ge w_R$ *(strictly slack for $w > w_R + a$: positive rent above fallback)*.
+  - **Choose effort once hired? (IC):** $\max_{e \in [0, 1)}\; U(e;\, w)$ $\implies$ yields the **best-response $e^*(w)$**.
+:::
+
+::: {.fragment style="margin-top: 0.6em; padding: 0.55em 0.9em; background: #f7f6f2; border-left: 4px solid #b8842a; border-radius: 4px; font-size: 0.92em; color: #1c2430;"}
+**Economic rent ($w - w_R > 0$) = pay above your next-best alternative:** The firm *deliberately* pays a rent and threatens to **take it away** if shirking is detected—motivating higher effort $e$ to lower firing risk $t(e)$.
+:::
+
+---
+
+## Visualizing the Worker's Choice: $c(e)$ and $U(e;\, w)$ {.compact}
+
+Substituting $t(e) = q(1 - e)$ and $c(e) = c_0 \ln\!\bigl(\frac{1}{1 - e}\bigr)$ into $U(e;\, w)$ *(shown for $w_R = 5,\; q = 1,\; c_0 = 4$)*:
+
+$$U(e;\, w) = \underbrace{w}_{\text{pay if kept}} - \underbrace{c_0 \ln\!\left(\frac{1}{1 - e}\right)}_{\text{effort cost } c(e)} - \underbrace{q\,(1 - e)\,(w - w_R)}_{\text{expected firing loss}}.$$
+
+![](figs/fig_worker_effort_choice.png){fig-align="center" width="94%"}
+
+---
+
+## Stage 2 (Agent): FOC (IC) & Best-Response Curve $e^*(w)$ {.compact}
+
+Because $U(e;\, w)$ is strictly concave in $e$ ($c''(e) > 0$), the worker's **FOC** uniquely solves the nested $\arg\max$ in **(IC)**—and reveals the **employment rent** $(w - w_R)$:
+
+$$\frac{\partial U}{\partial e} = -c'(e^*) + t'(e^*)\,(w_R - w) = 0 \quad \Longleftrightarrow \quad \underbrace{c'(e^*)}_{\text{MC of effort}} = \underbrace{t'(e^*)\,(w_R - w)}_{\text{MB of keeping rent}}.$$
+
+::: {.incremental}
+- **Closed-form example:** Substitute $t(e) = q(1 - e)$ ($t'(e) = -q$) and $c(e) = c_0 \ln\!\bigl(\frac{1}{1 - e}\bigr)$ ($c'(e) = \frac{c_0}{1 - e}$), and define $a \equiv \frac{c_0}{q}$:
+  $$\frac{c_0}{1 - e^*} = q\,(w - w_R) \quad \implies \quad \mathbf{e^*(w) = \max\!\left(0,\;\; 1 - \frac{a}{w - w_R}\right)}.$$
+- **Properties:** Effort is zero below $w_R + a$; above it, $e^*(w)$ is increasing and concave ($e' > 0, e'' < 0$), with **(PC) strictly slack** (positive employment rent).
+- **Shifts:** Higher fallback $w_R$ shifts $e^*(w)$ **right**; better monitoring $q$ lowers $a$ and shifts $e^*(w)$ **up/left**.
+:::
+
+---
+
+## Stage 2 (Agent): Worker Indifference Curves & $e^*(w)$ {.compact}
+
+:::: {.columns}
+::: {.column width="47%"}
+Hold $U(e;\, w) = \bar{U}$ constant ($dU = 0$) to find the **indifference-curve slope** in $(w, e)$ space:
+$$\left.\frac{dw}{de}\right|_{U=\bar{U}} = -\frac{\partial U / \partial e}{\partial U / \partial w} = \frac{c'(e) - t'(e)(w_R - w)}{1 - t(e)}.$$
+
+::: {.incremental}
+- **Link to Slide 11's $U(e;\, w)$ hill:** Since $\partial U/\partial w = 1 - t(e) > 0$, higher $U$ lies **to the right**, and the sign of the slope follows $\partial U/\partial e$:
+  - **Below $e^*(w)$:** $\partial U/\partial e > 0$ (climbing the hill) $\implies$ slopes **down/right**.
+  - **On $e^*(w)$:** $\partial U/\partial e = 0$ (at the peak!) $\implies$ **vertical** ($dw/de = 0$).
+  - **Above $e^*(w)$:** $\partial U/\partial e < 0$ (extra effort hurts) $\implies$ slopes **up/right**.
+- **Takeaway:** $e^*(w)$ is the locus of **vertical tangencies** of the worker's C-shaped indifference curves.
+:::
+:::
+
+::: {.column width="53%"}
+![](figs/fig_worker_indifference.png){fig-align="center" width="100%"}
+:::
+::::
+
+---
+
+## Stage 1 (Principal): Buying Effort & Isoprofit Rays {.compact}
+
+The firm isn't really buying *hours*—it is buying **total effort** $E = e^*(w)\,L$ (so $L = E/e^*$):
+$$\Pi = f(E) - \underbrace{\frac{w}{e^*(w)}}_{\text{cost per unit of effort}} \cdot E.$$
+
+::: {.incremental}
+- **Two-step separation:** First pick $w^*$ to **minimize cost per unit of effort** $w/e^*(w)$—i.e., **maximize effort per dollar** $e^*(w)/w$—then hire $L^*$ until $MRP_L = w^*$.
+- **Why straight rays from the origin are isoprofit lines:** Along any ray $e = m \cdot w$, effort per dollar $e/w$ is constant.
+  - *In words:* If both $w$ and $e$ **double**, the firm hires **half as many workers** ($L/2$)—getting the exact same total effort, same wage bill, and **same profit**.
+  - **Steeper ray $\implies$ more effort per dollar $\implies$ higher profit.**
+- **The Solow Rule in words ($e^{*\prime}(w^*) = e^*(w^*)/w^* \iff \varepsilon_{e,w} = 1$):**
+  - **Marginal = Average:** Keep raising $w$ while an extra dollar buys *more* effort than your current average; stop when **marginal effort per dollar = average effort per dollar** (a **1% raise** buys **1% more effort**).
+:::
+
+---
+
+## Stage 1 (Principal): Solow Tangency & Comparative Statics {.compact}
+
+:::: {.columns}
+::: {.column width="48%"}
+Rotate the firm's **isoprofit ray** (slope $e/w$) as steep as possible while still touching $e^*(w)$:
+
+::: {.incremental}
+- **Tangency FOC** ($\frac{d}{dw}[e^*(w)/w] = 0$):
+  $$e'(w^*) = \frac{e^*(w^*)}{w^*} \implies \varepsilon_{e,w} = 1.$$
+- **Example ($a = 4,\; w_R = 5$):** $w^* = 15,\; e^* = 0.6$ *(unit effort cost $15/0.6 = \$25$, vs. $\$50$ at $w=10$ and $\$31.25$ at $w=25$!)*.
+- **Higher fallback ($w_R' = 12$):** $e^*(w)$ shifts right $\implies$ flatter ray (lower profit), higher wage $w^{*\prime} = 24,\; e^{*\prime} = 0.67$.
+- **Then choose $L^*$:** $f'(e^* L^*)\,e^* = w^*$ ($MRP_L = w$).
+:::
+:::
+
+::: {.column width="52%"}
+![](figs/fig_efficiency_wage.png){fig-align="center" width="100%"}
+:::
+::::
+
+---
+
+## Why Incomplete Contracts Are Pareto-Inefficient *(BH Fig. 11.3)* {.compact}
+
+:::: {.columns}
+::: {.column width="47%"}
+Superimpose **Slide 13's indifference curves** and **Slide 15's isoprofit rays** at $E^* = (15, 0.60)$:
+
+::: {.incremental}
+- **Crossing at $E^*$:** The worker's indifference curve $U = U^*$ is **vertical** at $E^*$, while the firm's **isoprofit ray** (slope $e^*/w^*$) slopes **upward**—they **cross**!
+- **Pareto-improving lens:** Above the amber ray and right of $U = U^*$, higher $w$ **and** higher $e$ make **both** firm and worker strictly better off *(just like Topic 6's Edgeworth Box!)*.
+- **Complete contract ($C^*$):** If effort were verifiable, the firm drops **(IC)** and rotates its isoprofit ray steeper to a **tangency** with $U^*$ ($de/dw = -U_w/U_e = e/w$).
+- **Why unreachable?** No point in the lens is incentive-compatible—at $C^*$'s wage, the worker slides straight down to $e^*(w)$.
+:::
+:::
+
+::: {.column width="53%"}
+![](figs/fig_complete_vs_incomplete.png){fig-align="center" width="100%"}
+:::
+::::
+
+---
+
+## General Equilibrium: Why Labor Markets Don't Clear {.compact}
+
+:::: {.columns}
+::: {.column width="48%"}
+In the **aggregate labor market** ($\bar{L} = 100$), $w_R(N)$ is endogenous:
+
+::: {.incremental}
+- **Fallback $w_R(N)$:** A fired worker gets **UI benefits $b$** or lands a new job at market wage $\bar{w}$ with prob $p(N)$: $w_R = p(N)\,\bar{w} + (1 - p(N))\,b$.
+- **Wage-setting curve $w^{NS}(N)$** *(not labor supply!)*: As $N \to \bar{L}$, $p(N) \to 1 \implies w_R \to \bar{w}$ (no firing penalty) $\implies w^{NS}(N) \to \infty$.
+- **Equilibrium $E^*$:** $w^{NS}(N)$ meets $L^D(w)$ at $N^* = 85 < \bar{L},\; w^* = 15 > w^c$ ($b = 2,\; w_R = 5,\; e^* = 0.6$).
+- **Involuntary unemployment ($\bar{L} - N^* = 15$):** Unemployed workers would work for $\$14$—yet firms **refuse to cut wages**, since cutting $w$ below $w^*$ raises unit effort cost $w/e^*(w)$!
+:::
+:::
+
+::: {.column width="52%"}
+![](figs/fig_labor_discipline_ge.png){fig-align="center" width="100%"}
+:::
+::::
+
+---
+
+## Interactive: Efficiency Wages & Equilibrium Unemployment {.compact}
+
+```{=html}
+<div id="ew-root">
+  <style>
+    #ew-root {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 13.5px;
+      line-height: 1.35;
+      color: #1c2430;
+      background: #fdfdfb;
+      width: 100%;
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      gap: 16px;
+      align-items: stretch;
+    }
+    #ew-root * { box-sizing: border-box; }
+    #ew-left { flex: 0 0 34%; min-width: 295px; display: flex; flex-direction: column; gap: 10px; }
+    #ew-right { flex: 1 1 66%; display: flex; flex-direction: column; }
+    .ew-card { background: #f7f6f2; border: 1px solid #e5e9f0; border-radius: 8px; padding: 10px 13px; }
+    .ew-card-white { background: #ffffff; border: 1px solid #e5e9f0; border-radius: 8px; padding: 10px 13px; flex: 1; }
+    .ew-ctrl { margin-bottom: 9px; }
+    .ew-ctrl:last-child { margin-bottom: 0; }
+    .ew-row { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 2px; }
+    .ew-lbl { font-weight: 600; color: #24325c; font-size: 12.6px; }
+    .ew-val { font-weight: 700; color: #b8842a; font-variant-numeric: tabular-nums; font-size: 13px; }
+    #ew-root input[type="range"] { width: 100%; accent-color: #24325c; cursor: pointer; margin: 2px 0; }
+    .ew-grid { display: grid; grid-template-columns: 1fr auto; gap: 5px 10px; margin-top: 6px; font-size: 12.5px; }
+    .ew-k { color: #5a6578; }
+    .ew-v { font-weight: 700; color: #24325c; text-align: right; font-variant-numeric: tabular-nums; }
+    .ew-btn { margin-top: 8px; width: 100%; padding: 6px 10px; background: #24325c; color: #fff; border: none; border-radius: 6px; font-size: 12.2px; font-weight: 600; cursor: pointer; }
+    .ew-note { font-size: 12px; color: #5a6578; margin-top: 7px; border-top: 1px solid #e5e9f0; padding-top: 6px; }
+  </style>
+
+  <div id="ew-left">
+    <div class="ew-card">
+      <div style="font-weight:700; color:#24325c; margin-bottom:7px; font-size:13px;">Labor-Market Shocks</div>
+
+      <div class="ew-ctrl">
+        <div class="ew-row">
+          <span class="ew-lbl">Unemployment benefit <i>b</i></span>
+          <span class="ew-val" id="ew-b-val">$2.0</span>
+        </div>
+        <input id="ew-b" type="range" min="0.5" max="8" step="0.5" value="2">
+      </div>
+
+      <div class="ew-ctrl">
+        <div class="ew-row">
+          <span class="ew-lbl">Monitoring friction <i>a</i> = c<sub>0</sub>/q</span>
+          <span class="ew-val" id="ew-c-val">4.0</span>
+        </div>
+        <input id="ew-c" type="range" min="1.5" max="7.5" step="0.5" value="4.0">
+      </div>
+
+      <div class="ew-ctrl">
+        <div class="ew-row">
+          <span class="ew-lbl">Labor demand intercept <i>A</i></span>
+          <span class="ew-val" id="ew-a-val">40.5</span>
+        </div>
+        <input id="ew-a" type="range" min="32" max="48" step="0.5" value="40.5">
+      </div>
+
+      <button id="ew-reset" class="ew-btn" type="button">Reset Baseline (N* = 85, w* = $15)</button>
+    </div>
+
+    <div class="ew-card-white">
+      <div style="font-weight:700; color:#24325c; font-size:13px; margin-bottom:4px;">Equilibrium Readout</div>
+      <div class="ew-grid">
+        <span class="ew-k">Equilibrium wage w*:</span><span class="ew-v" id="ew-wstar">$15.00</span>
+        <span class="ew-k">Optimal effort e*:</span><span class="ew-v" id="ew-wc">0.60</span>
+        <span class="ew-k">Employment N* (of 100):</span><span class="ew-v" id="ew-nstar">85.0</span>
+        <span class="ew-k">Unemployment rate u*:</span><span class="ew-v" id="ew-ustar" style="color:#a04434;">15.0%</span>
+        <span class="ew-k">Equilibrium fallback w<sub>R</sub>(N*):</span><span class="ew-v" id="ew-wr">$5.00</span>
+        <span class="ew-k">Employment rent (w* &minus; w<sub>R</sub>):</span><span class="ew-v" id="ew-rent" style="color:#2d6a4f;">$10.00/hr</span>
+      </div>
+      <div class="ew-note" id="ew-note">Raising UI benefit <i>b</i> or weakening monitoring (higher <i>a</i>) shifts the no-shirking curve up: wages rise and equilibrium unemployment rises.</div>
+    </div>
+  </div>
+
+  <div id="ew-right">
+    <svg id="ew-svg" viewBox="0 0 650 435" style="width:100%; max-height:465px; background:#ffffff; border:1px solid #e5e9f0; border-radius:8px;">
+      <!-- Left sub-panel: Firm e(w) -->
+      <text x="155" y="22" font-size="12.5" font-weight="700" fill="#24325c" text-anchor="middle">Firm: Solow Tangency on e(w)</text>
+      <g id="ew-g1"></g>
+      <line x1="45" y1="365" x2="275" y2="365" stroke="#24325c" stroke-width="1.5"/>
+      <line x1="45" y1="42" x2="45" y2="365" stroke="#24325c" stroke-width="1.5"/>
+      <text x="160" y="395" font-size="11" font-weight="600" fill="#24325c" text-anchor="middle">Wage w ($/hr)</text>
+      <text x="16" y="205" font-size="11" font-weight="600" fill="#24325c" text-anchor="middle" transform="rotate(-90 16 205)">Effort e(w)</text>
+
+      <path id="ew-e-curve" fill="none" stroke="#24325c" stroke-width="2.3"/>
+      <line id="ew-ray" stroke="#b8842a" stroke-width="2.0"/>
+      <line id="ew-e-drop-x" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line id="ew-e-drop-y" stroke="#5a6578" stroke-width="1.1" stroke-dasharray="3,3"/>
+      <circle id="ew-pt-firm" r="6" fill="#2d6a4f" stroke="#fff" stroke-width="1.5"/>
+      <text id="ew-lbl-firm" font-size="10.8" font-weight="700" fill="#2d6a4f"></text>
+
+      <!-- Divider -->
+      <line x1="305" y1="30" x2="305" y2="410" stroke="#e5e9f0" stroke-width="1.3"/>
+
+      <!-- Right sub-panel: GE Labor Market -->
+      <text x="480" y="22" font-size="12.5" font-weight="700" fill="#24325c" text-anchor="middle">Market: Wage-Setting vs. Labor Demand</text>
+      <g id="ew-g2"></g>
+      <rect id="ew-ushade" y="42" height="323" fill="#a04434" fill-opacity="0.10"/>
+      <line x1="355" y1="365" x2="620" y2="365" stroke="#24325c" stroke-width="1.5"/>
+      <line x1="355" y1="42" x2="355" y2="365" stroke="#24325c" stroke-width="1.5"/>
+      <text x="488" y="395" font-size="11" font-weight="600" fill="#24325c" text-anchor="middle">Aggregate Employment N</text>
+      <text x="326" y="205" font-size="11" font-weight="600" fill="#24325c" text-anchor="middle" transform="rotate(-90 326 205)">Wage w ($/hr)</text>
+
+      <line id="ew-lbar" stroke="#5a6578" stroke-width="1.6" stroke-dasharray="5,4"/>
+      <path id="ew-ns-curve" fill="none" stroke="#a04434" stroke-width="2.4"/>
+      <line id="ew-ld-curve" stroke="#24325c" stroke-width="2.4"/>
+      <line id="ew-m-drop-x" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <line id="ew-m-drop-y" stroke="#2d6a4f" stroke-width="1.2" stroke-dasharray="4,3"/>
+      <circle id="ew-pt-eq" r="6.2" fill="#2d6a4f" stroke="#fff" stroke-width="1.5"/>
+      <circle id="ew-pt-wc" r="4.8" fill="#5a6578" stroke="#fff" stroke-width="1.2"/>
+      <text id="ew-lbl-eq" font-size="11" font-weight="700" fill="#2d6a4f"></text>
+      <text id="ew-lbl-u" font-size="10.2" font-weight="700" fill="#a04434" text-anchor="middle"></text>
+      <text x="392" y="88" font-size="10.5" font-weight="700" fill="#24325c">Lᴰ(w)</text>
+      <text x="415" y="330" font-size="10.5" font-weight="700" fill="#a04434">wᴺˢ(N)</text>
+    </svg>
+  </div>
+
+  <script>
+  (function () {
+    const ns = "http://www.w3.org/2000/svg";
+    // Panel 1 coords: w in [0, 44], e in [0, 0.85]
+    const p1x = w => 45 + (w / 44) * 230;
+    const p1y = e => 365 - (e / 0.85) * 323;
+    // Panel 2 coords: N in [0, 108], w in [0, 44]
+    const p2x = n => 355 + (n / 108) * 265;
+    const p2y = w => 365 - (w / 44) * 323;
+
+    const g1 = document.getElementById("ew-g1");
+    [0, 10, 20, 30, 40].forEach(w => {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", p1x(w)); l.setAttribute("y1", 42);
+      l.setAttribute("x2", p1x(w)); l.setAttribute("y2", 365);
+      l.setAttribute("stroke", "#eef1f6"); g1.appendChild(l);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", p1x(w)); t.setAttribute("y", 380);
+      t.setAttribute("font-size", "9.5"); t.setAttribute("fill", "#5a6578");
+      t.setAttribute("text-anchor", "middle"); t.textContent = w; g1.appendChild(t);
+    });
+    [0.25, 0.5, 0.75].forEach(e => {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", 45); l.setAttribute("y1", p1y(e));
+      l.setAttribute("x2", 275); l.setAttribute("y2", p1y(e));
+      l.setAttribute("stroke", "#eef1f6"); g1.appendChild(l);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", 39); t.setAttribute("y", p1y(e) + 3);
+      t.setAttribute("font-size", "9.5"); t.setAttribute("fill", "#5a6578");
+      t.setAttribute("text-anchor", "end"); t.textContent = e; g1.appendChild(t);
+    });
+
+    const g2 = document.getElementById("ew-g2");
+    [0, 50, 100].forEach(n => {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", p2x(n)); l.setAttribute("y1", 42);
+      l.setAttribute("x2", p2x(n)); l.setAttribute("y2", 365);
+      l.setAttribute("stroke", "#eef1f6"); g2.appendChild(l);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", p2x(n)); t.setAttribute("y", 380);
+      t.setAttribute("font-size", "9.5"); t.setAttribute("fill", "#5a6578");
+      t.setAttribute("text-anchor", "middle"); t.textContent = n === 100 ? "L̄=100" : n; g2.appendChild(t);
+    });
+    [10, 20, 30, 40].forEach(w => {
+      const l = document.createElementNS(ns, "line");
+      l.setAttribute("x1", 355); l.setAttribute("y1", p2y(w));
+      l.setAttribute("x2", 620); l.setAttribute("y2", p2y(w));
+      l.setAttribute("stroke", "#eef1f6"); g2.appendChild(l);
+      const t = document.createElementNS(ns, "text");
+      t.setAttribute("x", 349); t.setAttribute("y", p2y(w) + 3);
+      t.setAttribute("font-size", "9.5"); t.setAttribute("fill", "#5a6578");
+      t.setAttribute("text-anchor", "end"); t.textContent = w; g2.appendChild(t);
+    });
+
+    const lbar = document.getElementById("ew-lbar");
+    lbar.setAttribute("x1", p2x(100)); lbar.setAttribute("y1", 42);
+    lbar.setAttribute("x2", p2x(100)); lbar.setAttribute("y2", 365);
+
+    const elB = document.getElementById("ew-b");
+    const elC = document.getElementById("ew-c");
+    const elA = document.getElementById("ew-a");
+
+    function update() {
+      const b = parseFloat(elB.value);
+      const a = parseFloat(elC.value);
+      const A = parseFloat(elA.value);
+      document.getElementById("ew-b-val").textContent = "$" + b.toFixed(1);
+      document.getElementById("ew-c-val").textContent = a.toFixed(1);
+      document.getElementById("ew-a-val").textContent = A.toFixed(1);
+
+      const wrOfN = n => b + 0.45 / (1 - n / 100);
+      const wNsOfN = n => {
+        const z = wrOfN(n) + a;
+        return z + Math.sqrt(a * z);
+      };
+
+      // Solve wNsOfN(N) = A - 0.3 N via bisection on [1, 99.2]
+      let lo = 1.0, hi = 99.2;
+      for (let i = 0; i < 45; i++) {
+        const mid = 0.5 * (lo + hi);
+        const diff = wNsOfN(mid) - (A - 0.3 * mid);
+        if (diff < 0) lo = mid; else hi = mid;
+      }
+      const Nstar = 0.5 * (lo + hi);
+      const wstar = A - 0.3 * Nstar;
+      const wc = A - 30.0;
+      const ustar = 100.0 - Nstar;
+      const wR = wrOfN(Nstar);
+      const estar = Math.max(0, 1 - a / Math.max(1e-6, wstar - wR));
+
+      // Panel 1: e*(w) = 1 - a / (w - wR) for w >= wR + a
+      const wMin = wR + a;
+      let d1 = "";
+      for (let i = 0; i <= 80; i++) {
+        const w = wMin + Math.max(0.1, 44 - wMin) * (i / 80);
+        const e = Math.max(0, 1 - a / (w - wR));
+        if (w <= 44 && e <= 0.85) {
+          d1 += (d1 === "" ? "M" : "L") + p1x(w).toFixed(1) + "," + p1y(e).toFixed(1) + " ";
+        }
+      }
+      document.getElementById("ew-e-curve").setAttribute("d", d1);
+
+      const rayWMax = Math.min(44, 0.85 * wstar / Math.max(0.05, estar));
+      const ray = document.getElementById("ew-ray");
+      ray.setAttribute("x1", p1x(0)); ray.setAttribute("y1", p1y(0));
+      ray.setAttribute("x2", p1x(rayWMax)); ray.setAttribute("y2", p1y(estar * rayWMax / wstar));
+
+      const dx1 = document.getElementById("ew-e-drop-x");
+      dx1.setAttribute("x1", p1x(wstar)); dx1.setAttribute("y1", p1y(0));
+      dx1.setAttribute("x2", p1x(wstar)); dx1.setAttribute("y2", p1y(estar));
+      const dy1 = document.getElementById("ew-e-drop-y");
+      dy1.setAttribute("x1", p1x(0)); dy1.setAttribute("y1", p1y(estar));
+      dy1.setAttribute("x2", p1x(wstar)); dy1.setAttribute("y2", p1y(estar));
+
+      document.getElementById("ew-pt-firm").setAttribute("cx", p1x(wstar));
+      document.getElementById("ew-pt-firm").setAttribute("cy", p1y(estar));
+      const lf = document.getElementById("ew-lbl-firm");
+      lf.setAttribute("x", Math.min(225, p1x(wstar) - 6));
+      lf.setAttribute("y", p1y(estar) - 10);
+      lf.setAttribute("text-anchor", "end");
+      lf.textContent = `w*=$${wstar.toFixed(1)}`;
+
+      // Panel 2: NS curve and LD
+      let d2 = "";
+      let started = false;
+      for (let i = 0; i <= 140; i++) {
+        const n = 98.8 * (i / 140);
+        const w = wNsOfN(n);
+        if (w <= 44) {
+          d2 += (!started ? "M" : "L") + p2x(n).toFixed(1) + "," + p2y(w).toFixed(1) + " ";
+          started = true;
+        }
+      }
+      document.getElementById("ew-ns-curve").setAttribute("d", d2);
+
+      const nLdStart = Math.max(0, (A - 44) / 0.3);
+      const ld = document.getElementById("ew-ld-curve");
+      ld.setAttribute("x1", p2x(nLdStart)); ld.setAttribute("y1", p2y(A - 0.3 * nLdStart));
+      ld.setAttribute("x2", p2x(100)); ld.setAttribute("y2", p2y(Math.max(0, wc)));
+
+      const ush = document.getElementById("ew-ushade");
+      ush.setAttribute("x", p2x(Nstar));
+      ush.setAttribute("width", Math.max(0, p2x(100) - p2x(Nstar)));
+
+      const dx2 = document.getElementById("ew-m-drop-x");
+      dx2.setAttribute("x1", p2x(Nstar)); dx2.setAttribute("y1", p2y(0));
+      dx2.setAttribute("x2", p2x(Nstar)); dx2.setAttribute("y2", p2y(wstar));
+      const dy2 = document.getElementById("ew-m-drop-y");
+      dy2.setAttribute("x1", p2x(0)); dy2.setAttribute("y1", p2y(wstar));
+      dy2.setAttribute("x2", p2x(Nstar)); dy2.setAttribute("y2", p2y(wstar));
+
+      document.getElementById("ew-pt-eq").setAttribute("cx", p2x(Nstar));
+      document.getElementById("ew-pt-eq").setAttribute("cy", p2y(wstar));
+      document.getElementById("ew-pt-wc").setAttribute("cx", p2x(100));
+      document.getElementById("ew-pt-wc").setAttribute("cy", p2y(Math.max(0, wc)));
+
+      const leq = document.getElementById("ew-lbl-eq");
+      leq.setAttribute("x", p2x(Nstar) - 6);
+      leq.setAttribute("y", p2y(wstar) - 12);
+      leq.setAttribute("text-anchor", "end");
+      leq.setAttribute("paint-order", "stroke");
+      leq.setAttribute("stroke", "#ffffff");
+      leq.setAttribute("stroke-width", "3.5");
+      leq.textContent = `E* (${Nstar.toFixed(0)}, $${wstar.toFixed(1)})`;
+
+      const lu = document.getElementById("ew-lbl-u");
+      lu.setAttribute("x", 0.5 * (p2x(Nstar) + p2x(100)));
+      lu.setAttribute("y", 352);
+      lu.textContent = `u=${ustar.toFixed(0)}%`;
+
+      // Readouts
+      document.getElementById("ew-wstar").textContent = "$" + wstar.toFixed(2);
+      document.getElementById("ew-wc").textContent = estar.toFixed(2);
+      document.getElementById("ew-nstar").textContent = Nstar.toFixed(1);
+      document.getElementById("ew-ustar").textContent = ustar.toFixed(1) + "%";
+      document.getElementById("ew-wr").textContent = "$" + wR.toFixed(2);
+      document.getElementById("ew-rent").textContent = "$" + (wstar - wR).toFixed(2) + "/hr";
+    }
+
+    document.getElementById("ew-reset").addEventListener("click", () => {
+      elB.value = "2"; elC.value = "4.0"; elA.value = "40.5"; update();
+    });
+    [elB, elC, elA].forEach(el => el.addEventListener("input", update));
+    update();
+  })();
+  </script>
+</div>
+```
+
+---
+
+## From One Period to an Indefinite Horizon *(BH Ch. 10–11)* {.compact}
+
+::: {.incremental}
+- **Why generalize?** In an ongoing job, workers are paid $w$ today and—if caught shirking with probability $t(e)$—lose *future* employment rather than today's wage.
+- **Indefinite renewal (recursive value):** Let $V^E$ and $V^U$ be the discounted present values of being **employed** vs. **unemployed** (with discount factor $\delta = \frac{1}{1+r}$):
+  $$V^E = \underbrace{w - c(e)}_{\text{Today}} + \delta\Bigl[\bigl(1 - t(e)\bigr)\,V^E + t(e)\,V^U\Bigr].$$
+- **Exact same FOC, lifetime rent:** Differentiating over $e$ gives the exact same trade-off—just with the **lifetime employment rent** $(V^E - V^U)$ in place of $(w - w_R)$:
+  $$c'(e^*) = \delta\,t'(e^*)\,(V^U - V^E) \quad \implies \quad \text{same concave best-response curve } e^*(w).$$
+:::
+
+::: {.fragment style="margin-top: 0.7em; padding: 0.55em 0.9em; background: #f7f6f2; border-left: 4px solid #b8842a; border-radius: 4px; font-size: 0.96em; color: #1c2430;"}
+**Why this matters:** With indefinite renewal, the worker exerts $e^*(w)$ in **every** period—preserving the exact same Solow tangency, Pareto lens, and equilibrium unemployment.
+:::
+
+---
+
+## Why Not Performance Bonds? Limited Liability & Rents {.compact}
+
+A classic objection to efficiency wages: *"If jobs pay a rent, why don't workers pay an upfront entry fee to get hired?"*
+
+::: {.incremental}
+- **The bonding idea** *(Becker–Stigler; Carmichael)*: Charge each worker an upfront **performance bond $B$** equal to the employment rent, refunded only if not caught shirking.
+  - **(IC) still holds** (shirking forfeits $B$), while **(PC) now binds** ($U = \bar{U}$) $\implies$ **rents and unemployment vanish**.
+- **Why bonds fail in practice:**
+  1. **Limited liability / wealth constraints:** Workers—especially the unemployed—lack liquid wealth or collateral to post $B$ (and cannot borrow to post it, because credit markets face the *same* moral hazard).
+  2. **Double moral hazard:** Because effort is non-verifiable, once a worker posts $B$, the **firm** has an incentive to falsely claim shirking and confiscate the bond.
+- **Partial real-world substitutes:** Firms mimic bonds via **deferred pay** (seniority wages, pensions, unvested equity — *Lazear, 1979*); lenders use **collateral**.
+:::
+
+::: {.fragment style="margin-top: 0.7em; padding: 0.55em 0.9em; background: #f7f6f2; border-left: 4px solid #b8842a; border-radius: 4px; font-size: 0.96em; color: #1c2430;"}
+**Unifying takeaway:** Whenever **non-verifiable effort** meets **limited liability**, contracts leave **rents**—generating **involuntary unemployment** in labor markets and **credit rationing** in finance.
+:::
+
+---
+
+## Multitask Moral Hazard & AI Reward Hacking {.compact}
+
+**Optional Week 14 Readings:** Holmström & Milgrom (1991, *JLEO*) and Amodei et al. (2016), *"Concrete Problems in AI Safety."*
+
+:::: {.columns}
+::: {.column width="48%"}
+### Holmström & Milgrom (1991)
+- Suppose a worker splits effort across two tasks:
+  - $e_1$: **easily measurable** (test scores, calls per hour, lines of code).
+  - $e_2$: **hard to measure** (critical thinking, customer satisfaction, code safety).
+- **Result:** Putting high-powered piece-rate incentives on $e_1$ causes the agent to **reallocate effort away from $e_2$** (*"reward the measurable and the unmeasured margin degrades"*).
+- **Optimal contract:** Often **flat wages** + monitoring/norms (efficiency wages!) rather than sharp piece rates.
+:::
+
+::: {.column width="4%"}
+:::
+
+::: {.column width="48%"}
+### Amodei et al. (2016): Reward Hacking
+- Training an AI agent via RL / RLHF optimizes a **proxy reward function** $R(\text{measurable})$ in place of the true human objective $U(\text{true})$.
+- **Same economics, new domain:**
+  - A boat-racing RL agent loops in circles collecting bonus turbo points instead of finishing the race.
+  - An LLM optimizes for user clicks / sycophancy rather than factual accuracy.
+- **Takeaway:** Goodhart's Law (*"when a measure becomes a target, it ceases to be a good measure"*) is a **multitask principal–agent theorem**.
+:::
+::::
+
+---
+
+## Companion Problem: Hidden Type (Adverse Selection) {.compact}
+
+Moral hazard is **hidden action** (*after* a contract is signed). Its twin is **adverse selection** — **hidden type** (*before* a contract is signed, NS Ch. 18):
+
+::: {.incremental}
+- **Akerlof (1970) — Market for Lemons:** Sellers know used-car quality (good vs. lemon); buyers only see average quality and offer an average price. High-quality sellers exit $\implies$ average quality falls $\implies$ **market unravels**.
+- **Insurance & Credit:** Raising an insurance premium or loan interest rate drives out the safest borrowers/patients, leaving a riskier pool (Stiglitz & Weiss 1981: **credit rationing** as an equilibrium outcome!).
+- **Two institutional responses:**
+  1. **Signaling (Spence 1973):** Informed party takes a costly action (education, warranty) that is *cheaper* for high types (**single-crossing**).
+  2. **Screening (Rothschild–Stiglitz 1976):** Uninformed principal offers a *menu* of contracts (high deductible/low premium vs. low deductible/high premium) so types self-select.
+:::
+
+---
+
+## Part II:<br> How Micro Theory<br>Frames Empirical Work {.divider}
+
+Connecting optimization, equilibrium, and incentives to data
+
+---
+
+## Why Empirical Work Needs Microeconomic Theory {.compact}
+
+Modern empirical economics (RCTs, difference-in-differences, IV) excels at estimating **causal treatment effects**—yet data alone rarely tells you *why* or *what happens next*.
+
+::: {.incremental}
+1. **Identifying the mechanism:** A reduced-form regression tells you *what* changed; theory distinguishes *which* model generated the data (e.g., competitive clearing vs. efficiency wages vs. monopsony).
+2. **Knowing what to measure:** Theory points to the **unintended margins**—if you raise piece-rate pay (Holmström–Milgrom), measure *quality*, not just *quantity*; if you cap rents (Topic 6), measure *queues and maintenance*, not just *price*.
+3. **Counterfactuals & external validity:** Policies change incentives and equilibrium prices (**Lucas critique**). Estimating primitives (preferences, technology, information constraints) lets you predict the effect of a *new* policy never yet observed.
+:::
+
+::: {.fragment}
+> **Case study — Minimum Wages:** Under a competitive market ($p = PMC$), a binding minimum wage strictly lowers employment. Under **efficiency wages or monopsony**, a modest minimum wage can raise effort $e(w)$, cut turnover, or expand employment (Card–Krueger; Manning)—theory tells empiricists *which* margins (turnover, prices, hours, employment) to test!
+:::
+
+---
+
+## Unifying Synthesis: Three Ways Markets Fail (Topics 6–8) {.compact}
+
+| Market Failure | Broken Condition (BH Eq. 14.6) | Core Models | Equilibrium Consequence | Institutional / Policy Remedies |
+|---|---|---|---|---|
+| **1. Market Power** *(Topic 6)* | $p \neq PMC$ *(price-setting)* | Monopoly on ICC; increasing returns | Output restricted; **DWL** ($MRS^A \neq MRS^B$) | Competition policy, regulation, public provision |
+| **2. Missing Markets** *(Topic 7)* | $PMC \neq SMC$ or $PMB \neq SMB$ | Externalities, Coase, Samuelson public goods, $N$-player commons | Over-pollution, free-riding, rent dissipation | Pigouvian taxes/subsidies, tradable rights, Ostrom norms, coordination |
+| **3. Asymmetric Info** *(Topic 8)* | Incomplete bilateral contracts | Moral hazard, efficiency wages, multitasking, adverse selection | **Non-clearing markets** (unemployment, credit rationing), unraveling | Employment rents, deductibles/collateral, signaling/screening, flat pay |
+
+---
+
+## Full Circle: One Model, Eight Topics {.compact}
+
+Notice how this single two-stage efficiency-wage model pulls together **every major idea from ECO 701**:
+
+| Course Unit | How It Appears in the Labor-Discipline Model |
+|---|---|
+| **Topic 1 (Games & Institutions)** | Best-response function $e^*(w)$, Stackelberg leader–follower, economic rent vs. fallback $w_R$. |
+| **Topic 2 (Constrained Optimization)** | Profit maximization subject to inequality constraints (**IC binds, PC is slack** $\implies$ positive rent). |
+| **Topic 3 (Production & Cost)** | Minimizing cost per *effective* labor unit $w/e^*(w)$ via isoprofit-ray tangency (Solow $\varepsilon_{e,w}=1$). |
+| **Topic 4 (Consumer Choice)** | Stage 2 worker trading off expected payoff $(1-t(e))w + t(e)w_R$ against convex effort cost $c(e)$. |
+| **Topic 5 (Time & Risk)** | Expected payoff under firing probability and present-value employment rent over job duration. |
+| **Topic 6 (GE & Power)** | Non-clearing GE labor market ($N^* < \bar{L}$) and **short-side power** (mirroring Monopoly on the ICC). |
+| **Topics 7–8 (Incomplete Contracts)** | Unverifiable effort breaks complete contracts (BH Eq. 14.6), leaving involuntary unemployment. |
+
+---
+
+## Part III:<br> Final Exam Review {.divider}
+
+Monday, December 21 · 5:30–7:30 PM · HW 113
+
+---
+
+## Final Exam Roadmap & Core Toolkit {.compact}
+
+**Format (120 min, 100 pts, clean numbers — no calculator; Cobb–Douglas box on p. 1):**
+
+- **Part I (20 pts):** 10 Multiple Choice (4 reinforcing Topics 1–4; 6 covering Topics 5–8).
+- **Part II (18 pts):** Very Short Answers — **Choose 2 of 4** (Production isoquant/isocost, Lump-sum principle, 1st & 2nd Welfare Theorems in an Edgeworth Box, Externality $PMC/SMC/MEC$ diagram).
+- **Part III (32 pts):** 2 Short Structured Problems — **Answer Both** (Intertemporal borrowing & interest-rate SE/IE; Externalities/Coase or $N$-player commons).
+- **Part IV (30 pts):** Longer Capstone — **Choose 1 of 2** (Two-Sector Open Economy PPF & Trade **or** Risk, Insurance & Moral Hazard).
+
+::: {.fragment}
+**One method across the whole semester:**
+
+- **Optimization & Duality (Topics 2–4):** $MRTS = w/v$, $MRS = p_x/p_y$, envelope theorem, Slutsky SE + IE.
+- **Time & Risk (Topic 5):** Euler $u'(c_1) = \beta(1+r)u'(c_2)$; state-space claims $MRS = p_b/p_g$; fair vs. loaded insurance.
+- **GE & Market Failures (Topics 6–8):** Three efficiency margins ($MRTS, MRS, RPT$), 1st & 2nd WT, Coase & transaction costs, Samuelson $\sum MRS_i = MRT$, $N$-player commons, incomplete contracts (Solow $\varepsilon_{e,w} = 1$).
+:::
